@@ -33,7 +33,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="relative bg-white pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-14 lg:pb-18">
         <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 relative z-10 text-center">
           {/* Short readable Welcome line */}
-          <p className="text-sm sm:text-base font-bold text-[#B12D24] tracking-wide mb-3 sm:mb-4">
+          <p className="text-lg font-bold text-[#B12D24] tracking-wide mb-3 sm:mb-4">
             Welcome to Onix
           </p>
 
@@ -212,8 +212,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 5. Practical Location & Remote Hands Section (Deep Navy #243F87, no unconfirmed figures) */}
-      <section className="py-14 lg:py-20 bg-[#243F87] text-white">
-        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+      <section className="py-14 lg:py-20 lg:h-[600px] w-full flex items-center bg-[#243F87] text-white">
+        <EntranceSection className="w-full max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-7 space-y-5">
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold font-['Montserrat',sans-serif] leading-tight text-white text-balance">

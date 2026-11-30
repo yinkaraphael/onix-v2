@@ -2,6 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { PageRoute } from '../utils/routes';
 import { EntranceSection } from '../components/EntranceSection';
 import {
+  OnixLocationMap,
+  ONIX_LOCATIONS,
+  OnixSiteLocation,
+} from '../components/OnixLocationMap';
+import {
   ACCRA_PHONE,
   ACCRA_TEL,
   ACCRA_WHATSAPP,
@@ -9,7 +14,17 @@ import {
   DAKAR_TEL,
   DAKAR_WHATSAPP,
 } from '../data/siteContent';
-import { MessageCircle, Send, CheckCircle2, Calendar } from 'lucide-react';
+import {
+  MessageCircle,
+  Send,
+  CheckCircle2,
+  Calendar,
+  MapPin,
+  Headphones,
+  Building2,
+  Mail,
+  Phone,
+} from 'lucide-react';
 
 interface ContactPageProps {
   initialNotes?: string;
@@ -19,9 +34,10 @@ interface ContactPageProps {
 
 export const ContactPage: React.FC<ContactPageProps> = ({
   initialNotes = '',
-  onNavigate,
   onOpenTourModal,
 }) => {
+  const [selectedSite, setSelectedSite] = useState<OnixSiteLocation>(ONIX_LOCATIONS[0]);
+
   const [formData, setFormData] = useState({
     name: '',
     organisation: '',
@@ -40,6 +56,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
+  const jumpToFormWithTopic = (topic: string) => {
+    setFormData((prev) => ({ ...prev, interest: topic }));
+    setSubmitted(false);
+    const el = document.getElementById('contact-form');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.organisation.trim() || !formData.email.trim()) {
@@ -57,59 +82,201 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
   return (
     <div className="space-y-0">
-      {/* Hero */}
-      <section className="bg-white pt-12 pb-14 lg:pt-16 lg:pb-18 border-b border-slate-200">
+      {/* 1. Top Split Map & Locations Section (equal height columns, borderless cards) */}
+      <section className="bg-[#F4F5F7] py-14 sm:py-18 lg:py-24">
         <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
-          <div className="max-w-4xl space-y-5">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 font-['Montserrat',sans-serif] tracking-tight text-balance leading-[1.12]">
-              Talk to an engineer or account team
-            </h1>
-            <p className="text-lg sm:text-xl lg:text-2xl text-slate-600 leading-relaxed max-w-3xl">
-              Send your enquiry below, call our Accra or Dakar numbers directly, or message us on WhatsApp. Prefer to see the facility first? Request a guided tour in Accra or by live video.
-            </p>
-            <div className="pt-1 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={onOpenTourModal}
-                className="min-h-[44px] px-6 py-3 bg-[#B12D24] hover:bg-black text-white rounded-full text-sm sm:text-base font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
-              >
-                <Calendar className="w-4 h-4 shrink-0" />
-                <span>Request a tour</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('fr-senegal')}
-                className="min-h-[44px] px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-full text-sm sm:text-base font-semibold transition-colors cursor-pointer"
-              >
-                Dakar, Sénégal (FR)
-              </button>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+            {/* Left: Google Maps View + Floating Card + Site Switcher matching right column height */}
+            <div className="lg:col-span-6 flex flex-col">
+              <OnixLocationMap
+                selectedSite={selectedSite}
+                onSelectSite={setSelectedSite}
+              />
+            </div>
+
+            {/* Right: Find our hubs + Clickable Site Details */}
+            <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                <p className="text-sm sm:text-base font-bold text-[#B12D24] tracking-wide">
+                  Accra &amp; Dakar
+                </p>
+                <h1 className="text-3xl sm:text-4xl lg:text-[52px] font-extrabold text-slate-900 font-['Montserrat',sans-serif] tracking-tight text-balance leading-[1.1]">
+                  Find our data centre hubs
+                </h1>
+                <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+                  Visit our Uptime Institute Tier IV Constructed Facility in Amrahia-Katamanso, meet our team at our Accra head office, or connect with our Dakar 2Africa landing station operation.
+                </p>
+              </div>
+
+              <div className="space-y-3 pt-1">
+                {ONIX_LOCATIONS.map((site) => {
+                  const isSelected = selectedSite.id === site.id;
+                  return (
+                    <button
+                      key={site.id}
+                      type="button"
+                      onClick={() => setSelectedSite(site)}
+                      className={`w-full text-left flex items-start gap-4 p-4 rounded-2xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
+                        isSelected
+                          ? 'bg-white shadow-sm'
+                          : 'bg-white/65 hover:bg-white'
+                      }`}
+                    >
+                      <div
+                        className="w-10 h-10 rounded-xl bg-[#F4F5F7] flex items-center justify-center shrink-0 mt-0.5"
+                        style={{ color: site.accentColor }}
+                      >
+                        <MapPin className="w-5 h-5" />
+                      </div>
+                      <div className="space-y-0.5 min-w-0">
+                        <div className="font-bold text-slate-900 text-sm sm:text-base font-['Montserrat',sans-serif]">
+                          {site.title}
+                        </div>
+                        <p className="text-sm text-slate-600 leading-relaxed">
+                          {site.address}
+                        </p>
+                        {site.phone && (
+                          <div className="text-xs sm:text-sm font-semibold text-slate-800 pt-0.5">
+                            {site.phone}
+                          </div>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </EntranceSection>
       </section>
 
-      {/* Main Grid */}
-      <section className="py-12 lg:py-18 bg-slate-50 border-b border-slate-200">
-        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 space-y-10">
-          {/* Quick-Reach Strip */}
-          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 flex flex-wrap items-center justify-between gap-6">
+      {/* 2. "We're here to help" 3-Card Triage + Enquiry Form (borderless cards) */}
+      <section className="py-16 sm:py-20 lg:py-28 bg-white">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 space-y-14 lg:space-y-18">
+          {/* Header Block */}
+          <div className="max-w-2xl space-y-3">
+            <p className="text-sm font-bold text-[#B12D24] tracking-wide">
+              Contact
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 font-['Montserrat',sans-serif] tracking-tight text-balance">
+              We&apos;re here to help
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+              Reach the right Onix team directly — whether you need remote hands support, colocation scoping, or a guided facility walkthrough.
+            </p>
+          </div>
+
+          {/* 3 Clean Action Cards (no outlines) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Card 1: Technical Support */}
+            <div className="bg-[#F8F9FA] rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="w-10 h-10 rounded-xl bg-white text-[#243F87] flex items-center justify-center">
+                  <Headphones className="w-5 h-5" />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                    Engineering &amp; Remote Hands
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Coordinate power cycles, Meet-Me Room fiber patching, and physical rack support with our on-site engineers.
+                  </p>
+                </div>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => jumpToFormWithTopic('Remote hands & operations')}
+                  className="min-h-[44px] px-5 py-2.5 bg-[#243F87] hover:bg-black text-white rounded-full text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#243F87]"
+                >
+                  Request support
+                </button>
+              </div>
+            </div>
+
+            {/* Card 2: Colocation & Commercial */}
+            <div className="bg-[#F8F9FA] rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="w-10 h-10 rounded-xl bg-white text-[#B12D24] flex items-center justify-center">
+                  <Building2 className="w-5 h-5" />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                    Colocation &amp; Sales
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Scope single locking racks, multi-rack pods, or private cages in Accra, or 2Africa capacity in Dakar.
+                  </p>
+                </div>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => jumpToFormWithTopic('Colocation (racks and cages)')}
+                  className="min-h-[44px] px-5 py-2.5 bg-[#B12D24] hover:bg-black text-white rounded-full text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24]"
+                >
+                  Scope a deployment
+                </button>
+              </div>
+            </div>
+
+            {/* Card 3: Facility Walkthrough */}
+            <div className="bg-[#F8F9FA] rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="w-10 h-10 rounded-xl bg-white text-slate-900 flex items-center justify-center">
+                  <Calendar className="w-5 h-5" />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                    Facility &amp; Audit Tours
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Schedule a guided walkthrough at Onix Accra #1 in person or via live video for your technical and audit teams.
+                  </p>
+                </div>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  onClick={onOpenTourModal}
+                  className="min-h-[44px] px-5 py-2.5 bg-[#151515] hover:bg-[#B12D24] text-white rounded-full text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                >
+                  Request a tour
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Direct Reach Strip (no outline) */}
+          <div className="bg-[#F4F5F7] rounded-2xl p-6 sm:p-7 flex flex-wrap items-center justify-between gap-6">
             <div className="flex flex-wrap items-center gap-6 sm:gap-8 text-sm sm:text-base">
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 font-medium">Accra (Ghana):</span>
+                <Phone className="w-4 h-4 text-[#B12D24] shrink-0" />
+                <span className="text-slate-600 font-medium">Accra:</span>
                 <a
                   href={ACCRA_TEL}
-                  className="font-bold text-slate-900 hover:text-[#B12D24] transition-colors text-base sm:text-lg"
+                  className="font-bold text-slate-900 hover:text-[#B12D24] transition-colors"
                 >
                   {ACCRA_PHONE}
                 </a>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 font-medium">Dakar (Sénégal):</span>
+                <Phone className="w-4 h-4 text-[#243F87] shrink-0" />
+                <span className="text-slate-600 font-medium">Dakar:</span>
                 <a
                   href={DAKAR_TEL}
-                  className="font-bold text-slate-900 hover:text-[#B12D24] transition-colors text-base sm:text-lg"
+                  className="font-bold text-slate-900 hover:text-[#B12D24] transition-colors"
                 >
                   {DAKAR_PHONE}
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-slate-700 shrink-0" />
+                <a
+                  href="mailto:info@onixdatacentres.com"
+                  className="font-semibold text-slate-900 hover:text-[#B12D24] transition-colors"
+                >
+                  info@onixdatacentres.com
                 </a>
               </div>
             </div>
@@ -119,7 +286,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 href={ACCRA_WHATSAPP}
                 target="_blank"
                 rel="noreferrer"
-                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-full text-sm font-semibold transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-full text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>WhatsApp Accra</span>
@@ -128,7 +295,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 href={DAKAR_WHATSAPP}
                 target="_blank"
                 rel="noreferrer"
-                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#243F87] hover:bg-slate-900 text-white rounded-full text-sm font-semibold transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[#243F87] hover:bg-slate-900 text-white rounded-full text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>WhatsApp Dakar</span>
@@ -136,17 +303,18 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          {/* Enquiry Form + What Happens Next (no card outlines) */}
+          <div id="contact-form" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Form */}
-            <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 border border-slate-200/80">
+            <div className="lg:col-span-7 bg-[#F8F9FA] rounded-3xl p-7 sm:p-10">
               {submitted ? (
                 <div className="py-10 text-center space-y-5">
-                  <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto text-emerald-700 border border-emerald-200">
+                  <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto text-emerald-700">
                     <CheckCircle2 className="w-9 h-9" />
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                  <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
                     Enquiry recorded in preview
-                  </h2>
+                  </h3>
                   <p className="text-sm sm:text-base text-slate-600 max-w-lg mx-auto leading-relaxed">
                     Thank you, <span className="font-semibold text-slate-900">{formData.name}</span>. When connected to Onix&apos;s live form backend, our team will reply to <span className="font-semibold text-slate-900">{formData.email}</span> to follow up on your requirements. This preview site does not send or store form submissions.
                   </p>
@@ -174,9 +342,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                   <div>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                    <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
                       Send an enquiry
-                    </h2>
+                    </h3>
                     <p className="text-sm sm:text-base text-slate-600 mt-1">
                       Share your facility, rack, or interconnection goals and our team will follow up.
                     </p>
@@ -185,7 +353,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   {errorMsg && (
                     <div
                       role="alert"
-                      className="p-4 bg-red-50 border border-red-200 text-sm text-red-800 rounded-xl"
+                      className="p-4 bg-red-50 text-sm text-red-800 rounded-xl"
                     >
                       {errorMsg}
                     </div>
@@ -203,7 +371,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Ama Darko"
-                        className="w-full min-h-[44px] px-4 py-2.5 border border-slate-300 rounded-xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B12D24]"
+                        className="w-full min-h-[44px] px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B12D24]"
                       />
                     </div>
 
@@ -218,7 +386,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         value={formData.organisation}
                         onChange={(e) => setFormData({ ...formData, organisation: e.target.value })}
                         placeholder="Company or Institution"
-                        className="w-full min-h-[44px] px-4 py-2.5 border border-slate-300 rounded-xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B12D24]"
+                        className="w-full min-h-[44px] px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B12D24]"
                       />
                     </div>
                   </div>
@@ -235,7 +403,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="name@company.com"
-                        className="w-full min-h-[44px] px-4 py-2.5 border border-slate-300 rounded-xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B12D24]"
+                        className="w-full min-h-[44px] px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B12D24]"
                       />
                     </div>
 
@@ -249,7 +417,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+233 50 000 0000"
-                        className="w-full min-h-[44px] px-4 py-2.5 border border-slate-300 rounded-xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B12D24]"
+                        className="w-full min-h-[44px] px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B12D24]"
                       />
                     </div>
                   </div>
@@ -283,7 +451,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Share what you want to discuss (site preference, estimated racks, connectivity, compliance review)..."
-                      className="w-full px-4 py-3 border border-slate-300 rounded-xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B12D24] resize-none"
+                      className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B12D24] resize-none"
                     />
                   </div>
 
@@ -298,10 +466,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               )}
             </div>
 
-            {/* Sidebar */}
+            {/* Right Sidebar: What happens next (no outline) */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-white rounded-3xl p-7 sm:p-8 space-y-5 border border-slate-200/80">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#B12D24]">
+              <div className="bg-[#F8F9FA] rounded-3xl p-7 sm:p-8 space-y-5">
+                <p className="text-xs font-bold tracking-wide text-[#B12D24]">
                   What happens next
                 </p>
                 <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
@@ -309,7 +477,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </h3>
                 <ol className="space-y-4 text-sm sm:text-base">
                   <li className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                       1
                     </span>
                     <span className="text-slate-700 leading-relaxed">
@@ -317,7 +485,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                       2
                     </span>
                     <span className="text-slate-700 leading-relaxed">
@@ -325,7 +493,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-[#B12D24] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-[#B12D24] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                       3
                     </span>
                     <span className="text-slate-700 leading-relaxed">
@@ -333,63 +501,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     </span>
                   </li>
                 </ol>
-              </div>
-
-              <div className="bg-[#151515] text-white rounded-3xl p-7 sm:p-8 space-y-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Direct Contact &amp; Addresses
-                </p>
-
-                <div className="space-y-4 text-sm sm:text-base">
-                  <div>
-                    <div className="text-slate-400">Accra, Ghana (Tier IV Constructed Facility):</div>
-                    <a
-                      href={ACCRA_TEL}
-                      className="text-white hover:text-[#dd625a] font-bold text-base sm:text-lg block mt-0.5"
-                    >
-                      {ACCRA_PHONE}
-                    </a>
-                  </div>
-
-                  <div>
-                    <div className="text-slate-400">Dakar, Senegal (2Africa Landing Station):</div>
-                    <a
-                      href={DAKAR_TEL}
-                      className="text-white hover:text-[#dd625a] font-bold text-base sm:text-lg block mt-0.5"
-                    >
-                      {DAKAR_PHONE}
-                    </a>
-                  </div>
-
-                  <div>
-                    <div className="text-slate-400">Email:</div>
-                    <a
-                      href="mailto:info@onixdatacentres.com"
-                      className="text-white hover:text-[#dd625a] font-semibold block mt-0.5"
-                    >
-                      info@onixdatacentres.com
-                    </a>
-                  </div>
-
-                  <div className="pt-4 border-t border-slate-800 space-y-3 text-sm">
-                    <div>
-                      <span className="text-slate-400 font-semibold block text-xs uppercase tracking-wider">
-                        Accra Facility
-                      </span>
-                      <span className="text-slate-200 mt-1 block">
-                        Amrahia-Katamanso, towards Dodowa, Greater Accra, Ghana.
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-slate-400 font-semibold block text-xs uppercase tracking-wider">
-                        Head Office
-                      </span>
-                      <span className="text-slate-200 mt-1 block">
-                        Shalom Villas, 3d, Onyasia Crescent, Accra, Ghana.
-                      </span>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>

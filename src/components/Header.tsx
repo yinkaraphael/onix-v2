@@ -84,12 +84,12 @@ export const Header: React.FC<HeaderProps> = ({
   const isSolutionsOpen = activeDropdown === 'solutions';
 
   return (
-    <header className="fixed top-2 sm:top-3 inset-x-0 z-50 flex flex-col items-center px-3 sm:px-6 pointer-events-none">
+    <header className="fixed top-2 sm:top-3 inset-x-0 z-50 flex flex-col items-center px-4 sm:px-6 lg:px-10 2xl:px-12 pointer-events-none">
       {/* Main single-row bar */}
       <div
         ref={navContainerRef}
         onMouseLeave={scheduleClose}
-        className="w-full max-w-7xl 2xl:max-w-[1560px] bg-white/95 backdrop-blur-md rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.07)] px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 lg:gap-6 pointer-events-auto border border-black/[0.06]"
+        className="w-full max-w-[1200px] 2xl:max-w-[1464px] bg-white/95 backdrop-blur-md rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.07)] px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 xl:gap-6 pointer-events-auto border border-black/[0.06]"
       >
         {/* Brand Logo */}
         <div className="flex items-center shrink-0">
@@ -110,7 +110,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Desktop Navigation Links */}
         <nav
           aria-label={isFrench ? 'Navigation principale' : 'Primary navigation'}
-          className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-medium text-slate-700"
+          className="hidden lg:flex items-center gap-3 xl:gap-5 text-base font-medium text-slate-700"
         >
           <button
             type="button"
