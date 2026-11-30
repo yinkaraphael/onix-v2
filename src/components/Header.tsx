@@ -162,7 +162,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div
                 onMouseEnter={() => openDropdown('who-we-serve')}
                 onMouseLeave={scheduleClose}
-                className="absolute top-full left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl p-2.5 z-50 border border-slate-200/80"
+                className="absolute top-full left-0 mt-2 w-80 bg-white rounded-2xl shadow-xl p-2.5 z-50 border border-slate-200/80"
               >
                 <button
                   type="button"
@@ -176,8 +176,8 @@ export const Header: React.FC<HeaderProps> = ({
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="font-semibold text-slate-900 text-xs">Banks &amp; Fintech</div>
-                    <div className="text-[11px] text-slate-600 mt-0.5">
+                    <div className="font-semibold text-slate-900 text-sm">Banks &amp; Fintech</div>
+                    <div className="text-[13px] text-slate-600 mt-0.5 leading-snug">
                       Primary hosting, disaster recovery &amp; audit visits
                     </div>
                   </div>
@@ -195,8 +195,8 @@ export const Header: React.FC<HeaderProps> = ({
                     <Activity className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="font-semibold text-slate-900 text-xs">Networks &amp; Content</div>
-                    <div className="text-[11px] text-slate-600 mt-0.5">
+                    <div className="font-semibold text-slate-900 text-sm">Networks &amp; Content</div>
+                    <div className="text-[13px] text-slate-600 mt-0.5 leading-snug">
                       Carrier-neutral Meet-Me Room &amp; LINX Accra
                     </div>
                   </div>
@@ -214,8 +214,8 @@ export const Header: React.FC<HeaderProps> = ({
                     <Server className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="font-semibold text-slate-900 text-xs">Enterprise &amp; Public Sector</div>
-                    <div className="text-[11px] text-slate-600 mt-0.5">
+                    <div className="font-semibold text-slate-900 text-sm">Enterprise &amp; Public Sector</div>
+                    <div className="text-[13px] text-slate-600 mt-0.5 leading-snug">
                       Local Ghanaian hosting &amp; remote hands
                     </div>
                   </div>
@@ -228,10 +228,10 @@ export const Header: React.FC<HeaderProps> = ({
                       closeImmediately();
                       onNavigate('moving-to-onix');
                     }}
-                    className="w-full text-left px-3 py-2 text-xs font-semibold text-[#B12D24] hover:bg-red-50 rounded-lg transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24]"
+                    className="w-full text-left px-3 py-2 text-sm font-semibold text-[#B12D24] hover:bg-red-50 rounded-lg transition-colors flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24]"
                   >
                     <span>See the migration plan</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -271,7 +271,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div
                 onMouseEnter={() => openDropdown('solutions')}
                 onMouseLeave={scheduleClose}
-                className="absolute top-full left-0 mt-2 w-64 bg-white rounded-2xl shadow-xl p-2.5 z-50 border border-slate-200/80"
+                className="absolute top-full left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl p-2.5 z-50 border border-slate-200/80"
               >
                 <button
                   type="button"
@@ -279,7 +279,7 @@ export const Header: React.FC<HeaderProps> = ({
                     closeImmediately();
                     onNavigate('solutions', 'colocation');
                   }}
-                  className="w-full text-left px-3 py-2.5 text-xs font-medium text-slate-800 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
+                  className="w-full text-left px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
                 >
                   Colocation (Racks &amp; Cages)
                 </button>
@@ -289,7 +289,7 @@ export const Header: React.FC<HeaderProps> = ({
                     closeImmediately();
                     onNavigate('solutions', 'interconnection');
                   }}
-                  className="w-full text-left px-3 py-2.5 text-xs font-medium text-slate-800 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
+                  className="w-full text-left px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
                 >
                   Interconnection (Meet-Me Room)
                 </button>
@@ -299,7 +299,7 @@ export const Header: React.FC<HeaderProps> = ({
                     closeImmediately();
                     onNavigate('solutions', 'solar-power');
                   }}
-                  className="w-full text-left px-3 py-2.5 text-xs font-medium text-slate-800 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
+                  className="w-full text-left px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
                 >
                   On-Site Solar Power
                 </button>
@@ -309,7 +309,7 @@ export const Header: React.FC<HeaderProps> = ({
                     closeImmediately();
                     onNavigate('solutions', 'remote-hands');
                   }}
-                  className="w-full text-left px-3 py-2.5 text-xs font-medium text-slate-800 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
+                  className="w-full text-left px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
                 >
                   Remote Hands Support
                 </button>
@@ -319,7 +319,7 @@ export const Header: React.FC<HeaderProps> = ({
                     closeImmediately();
                     onNavigate('solutions', 'pricing');
                   }}
-                  className="w-full text-left px-3 py-2.5 text-xs font-semibold text-[#B12D24] hover:bg-red-50 rounded-lg transition-colors cursor-pointer mt-1 border-t border-slate-100"
+                  className="w-full text-left px-3 py-2.5 text-sm font-semibold text-[#B12D24] hover:bg-red-50 rounded-lg transition-colors cursor-pointer mt-1 border-t border-slate-100"
                 >
                   Request a scoped quote →
                 </button>
