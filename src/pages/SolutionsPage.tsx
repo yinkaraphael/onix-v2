@@ -154,32 +154,36 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm sm:text-base">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={onOpenTourModal}
+                  className="min-h-[48px] px-7 py-3.5 bg-[#B12D24] hover:bg-black text-white border border-[#B12D24] hover:border-black font-semibold rounded-full transition-colors text-base flex items-center justify-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F5F7]"
+                >
+                  <Calendar className="w-5 h-5 shrink-0" />
+                  <span>Request a tour</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('pricing')}
+                  className="min-h-[48px] px-7 py-3.5 bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-semibold rounded-full transition-colors text-base flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F5F7]"
+                >
+                  <span>Scope a commercial quotation</span>
+                  <ArrowDown className="w-4 h-4 shrink-0" />
+                </button>
+              </div>
+
               <a
                 href={UPTIME_ACCRA_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#B12D24] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] rounded"
+                className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-[#B12D24] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] rounded"
               >
                 <span>View Uptime Institute Tier IV record for Onix Accra #1, Phase 1</span>
                 <ExternalLink className="w-4 h-4 shrink-0" />
               </a>
-
-              <button
-                type="button"
-                onClick={onOpenTourModal}
-                className="font-bold text-slate-900 hover:text-[#B12D24] transition-colors cursor-pointer whitespace-nowrap"
-              >
-                Request a tour →
-              </button>
-
-              <button
-                type="button"
-                onClick={() => scrollToSection('pricing')}
-                className="font-semibold text-slate-700 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap"
-              >
-                Scope a commercial quotation →
-              </button>
             </div>
           </div>
         </EntranceSection>
