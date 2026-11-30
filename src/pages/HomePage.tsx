@@ -31,7 +31,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     <div className="space-y-0 overflow-x-hidden">
       {/* 1. Hero Section */}
       <section className="relative bg-white pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-14 lg:pb-18">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 relative z-10 text-center">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 relative z-10 text-center">
           {/* Short readable Welcome line */}
           <p className="text-sm sm:text-base font-bold text-[#B12D24] tracking-wide mb-3 sm:mb-4">
             Welcome to Onix
@@ -67,33 +67,28 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span>Talk to an engineer</span>
             </button>
           </div>
-
-          {/* Tour context: format, what visitors see, what happens after a request is sent */}
-          <p className="mt-5 text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            <span className="font-semibold text-slate-800">Format &amp; walkthrough:</span> in person at Amrahia-Katamanso, Accra or by live video — inspect power protection, data halls, and the Meet-Me Room. After you send a request, our team replies to confirm your format, timing, and access details.
-          </p>
-        </div>
+        </EntranceSection>
 
         {/* Real Facility Drone Video */}
-        <div className="mt-10 sm:mt-12 max-w-[1530px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 relative z-10">
+        <EntranceSection delayMs={90} className="mt-10 sm:mt-12 max-w-[1530px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 relative z-10">
           <FacilityBrowserVideo />
-        </div>
+        </EntranceSection>
       </section>
 
       {/* 2. Factual Proof Strip (Uptime Institute Tier IV Accra #1 Phase 1 & LINX Accra) */}
       <ProofStrip onNavigateToCertification={() => onNavigate('certification')} />
 
-      {/* 3. Illustrative Power Handover (Defaults to Grid cut) */}
-      <EntranceSection className="py-14 lg:py-20 bg-[#F4F5F7]">
+      {/* 3. Illustrative Power Handover (Defaults to Grid cut — Bento grid has its own viewport stagger) */}
+      <section className="py-14 lg:py-20 bg-[#F4F5F7]">
         <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <PowerStoryDiagram />
         </div>
-      </EntranceSection>
+      </section>
 
       {/* 4. Audience-Led Navigation */}
-      <EntranceSection className="py-14 lg:py-20 bg-[#F8F9FA]">
+      <section className="py-14 lg:py-20 bg-[#F8F9FA]">
         <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-10 sm:mb-12">
+          <EntranceSection className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-10 sm:mb-12">
             <div className="max-w-3xl">
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 font-['Montserrat',sans-serif] text-balance">
                 Built for organisations with critical infrastructure
@@ -110,7 +105,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             >
               View all solutions
             </button>
-          </div>
+          </EntranceSection>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
             {/* Card 1: Banks & Fintech */}
@@ -214,11 +209,11 @@ export const HomePage: React.FC<HomePageProps> = ({
             </ScrollReveal>
           </div>
         </div>
-      </EntranceSection>
+      </section>
 
       {/* 5. Practical Location & Remote Hands Section (Deep Navy #243F87, no unconfirmed figures) */}
-      <EntranceSection className="py-14 lg:py-20 bg-[#243F87] text-white">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+      <section className="py-14 lg:py-20 bg-[#243F87] text-white">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-7 space-y-5">
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold font-['Montserrat',sans-serif] leading-tight text-white text-balance">
@@ -272,13 +267,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
             </div>
           </div>
-        </div>
-      </EntranceSection>
+        </EntranceSection>
+      </section>
 
       {/* 6. The Team (Clean text layout where staff photography is not yet cleared) */}
-      <EntranceSection className="py-14 lg:py-20 bg-[#F8F9FA]">
+      <section className="py-14 lg:py-20 bg-[#F8F9FA]">
         <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-10">
+          <EntranceSection className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-10">
             <div className="max-w-3xl">
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 font-['Montserrat',sans-serif]">
                 Meet the operations team
@@ -294,7 +289,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             >
               About Onix Data Centres
             </button>
-          </div>
+          </EntranceSection>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {LEADERSHIP_OVERVIEW.map((item, idx) => (
@@ -327,11 +322,11 @@ export const HomePage: React.FC<HomePageProps> = ({
             ))}
           </div>
         </div>
-      </EntranceSection>
+      </section>
 
       {/* 7. Distinct Dakar Senegal Band (No Tier labels) */}
-      <EntranceSection className="py-10 bg-white border-t border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+      <section className="py-10 bg-white border-t border-slate-200">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="bg-[#243F87] text-white p-7 sm:p-9 lg:p-10 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
               <h2 className="font-bold text-xl sm:text-2xl font-['Montserrat',sans-serif]">
@@ -349,8 +344,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               Visitez la page Dakar (FR)
             </button>
           </div>
-        </div>
-      </EntranceSection>
+        </EntranceSection>
+      </section>
 
       {/* 8. Consistent Page-End Block */}
       <PageEndBlock

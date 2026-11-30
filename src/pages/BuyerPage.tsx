@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PageRoute } from '../utils/routes';
 import { ProofStrip } from '../components/ProofStrip';
 import { PageEndBlock } from '../components/PageEndBlock';
+import { EntranceSection } from '../components/EntranceSection';
 import { UPTIME_ACCRA_URL, LINX_ACCRA_URL } from '../data/siteContent';
 import {
   ChevronDown,
@@ -348,7 +349,7 @@ export const BuyerPage: React.FC<BuyerPageProps> = ({
     <div className="space-y-0">
       {/* 1. Hero */}
       <section className="bg-white pt-12 pb-14 lg:pt-16 lg:pb-20 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-4xl space-y-5">
             <p className="text-xs sm:text-sm font-bold text-[#B12D24] uppercase tracking-wider">
               {content.sectionLabel}
@@ -400,12 +401,12 @@ export const BuyerPage: React.FC<BuyerPageProps> = ({
               Tours run in person at Amrahia-Katamanso, Accra or by live video and cover power protection, data halls, and the Meet-Me Room. After sending a request, our team replies to confirm format, timing, and access details.
             </p>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* 2. Key Questions */}
       <section className="py-14 sm:py-16 lg:py-20 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
               What buying teams ask first
@@ -435,13 +436,13 @@ export const BuyerPage: React.FC<BuyerPageProps> = ({
               </div>
             ))}
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* Optional Migration Timeline */}
       {content.movingTimeline && (
         <section className="py-14 sm:py-16 lg:py-20 bg-white border-b border-slate-200">
-          <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+          <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
             <div className="max-w-3xl mb-10 sm:mb-12">
               <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
                 Staged migration sequence
@@ -474,13 +475,13 @@ export const BuyerPage: React.FC<BuyerPageProps> = ({
                 </div>
               ))}
             </div>
-          </div>
+          </EntranceSection>
         </section>
       )}
 
       {/* 3 & 4. What we provide */}
       <section className="py-14 sm:py-16 lg:py-20 bg-white border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7 space-y-6">
               <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
@@ -526,7 +527,7 @@ export const BuyerPage: React.FC<BuyerPageProps> = ({
               </div>
             </div>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* 5. Proof Strip */}
@@ -534,7 +535,7 @@ export const BuyerPage: React.FC<BuyerPageProps> = ({
 
       {/* 6. FAQ Accordion */}
       <section className="py-14 sm:py-16 lg:py-20 bg-white border-b border-slate-200">
-        <div className="max-w-5xl 2xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-5xl 2xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-3xl mb-10">
             <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
               Frequently asked questions
@@ -570,7 +571,7 @@ export const BuyerPage: React.FC<BuyerPageProps> = ({
               );
             })}
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* 7. Page-End Block */}

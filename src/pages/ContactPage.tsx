@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { PageRoute } from '../utils/routes';
+import { EntranceSection } from '../components/EntranceSection';
 import {
   ACCRA_PHONE,
   ACCRA_TEL,
@@ -58,7 +59,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     <div className="space-y-0">
       {/* Hero */}
       <section className="bg-white pt-12 pb-14 lg:pt-16 lg:pb-18 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-4xl space-y-5">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 font-['Montserrat',sans-serif] tracking-tight text-balance leading-[1.12]">
               Talk to an engineer or account team
@@ -84,12 +85,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* Main Grid */}
       <section className="py-12 lg:py-18 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 space-y-10">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 space-y-10">
           {/* Quick-Reach Strip */}
           <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 flex flex-wrap items-center justify-between gap-6">
             <div className="flex flex-wrap items-center gap-6 sm:gap-8 text-sm sm:text-base">
@@ -392,7 +393,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </div>
             </div>
           </div>
-        </div>
+        </EntranceSection>
       </section>
     </div>
   );

@@ -112,6 +112,20 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label={isFrench ? 'Navigation principale' : 'Primary navigation'}
           className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-medium text-slate-700"
         >
+          <button
+            type="button"
+            onClick={() => {
+              closeImmediately();
+              onNavigate('about');
+            }}
+            onMouseEnter={closeImmediately}
+            className={`py-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
+              currentPage === 'about' ? 'text-[#B12D24] font-semibold' : 'hover:text-[#B12D24]'
+            }`}
+          >
+            {isFrench ? 'À propos' : 'About'}
+          </button>
+
           {/* Who we serve dropdown */}
           <div
             className="relative"
@@ -233,11 +247,8 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => {
-                if (isSolutionsOpen) {
-                  closeImmediately();
-                } else {
-                  openDropdown('solutions');
-                }
+                closeImmediately();
+                onNavigate('solutions');
               }}
               className={`flex items-center gap-1 py-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
                 currentPage === 'solutions'
@@ -348,20 +359,6 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => {
               closeImmediately();
-              onNavigate('about');
-            }}
-            onMouseEnter={closeImmediately}
-            className={`py-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
-              currentPage === 'about' ? 'text-[#B12D24] font-semibold' : 'hover:text-[#B12D24]'
-            }`}
-          >
-            {isFrench ? 'À propos' : 'About'}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              closeImmediately();
               onNavigate('contact');
             }}
             onMouseEnter={closeImmediately}
@@ -441,6 +438,19 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Mobile Drawer Menu */}
       {isMobileMenuOpen && (
         <div className="lg:hidden fixed top-16 inset-x-3 max-w-md mx-auto bg-white rounded-3xl shadow-2xl p-5 z-50 pointer-events-auto border border-slate-200 max-h-[calc(100vh-6rem)] overflow-y-auto space-y-4">
+          <div className="border-b border-slate-100 pb-2">
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate('about');
+                setIsMobileMenuOpen(false);
+              }}
+              className="w-full text-left px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded-xl cursor-pointer"
+            >
+              {isFrench ? 'À propos' : 'About'}
+            </button>
+          </div>
+
           <div className="space-y-1">
             <div className="text-xs font-bold text-slate-500 px-3 py-1">
               {isFrench ? 'Clients' : 'Who we serve'}
@@ -527,16 +537,6 @@ export const Header: React.FC<HeaderProps> = ({
               className="w-full text-left px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded-xl cursor-pointer"
             >
               Sustainability
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onNavigate('about');
-                setIsMobileMenuOpen(false);
-              }}
-              className="w-full text-left px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded-xl cursor-pointer"
-            >
-              About
             </button>
             <button
               type="button"

@@ -1,6 +1,6 @@
 import React from 'react';
-import { OnixLogo } from './OnixLogo';
 import { PageRoute } from '../utils/routes';
+import { getAssetUrl } from '../utils/assets';
 import {
   ACCRA_PHONE,
   ACCRA_TEL,
@@ -83,7 +83,13 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Col 1: Brand & Site Distinction */}
           <div className="sm:col-span-2 lg:col-span-1 space-y-4">
-            <OnixLogo variant="white" className="h-auto w-auto" imgClassName="h-10 w-auto" withTagline={true} />
+            <img
+              src={getAssetUrl('assets/aistudio/ONIX_logo_white_w__tagline__9974d55c.png')}
+              alt="ONIX Data Centres — Connecting Africa to the Globe"
+              className="h-16 sm:h-[72px] w-auto object-contain block select-none"
+              loading="eager"
+              decoding="async"
+            />
             <p className="text-sm text-slate-300 leading-relaxed pt-1">
               {isFrench
                 ? "Colocation neutre à la station d'atterrissement du câble 2Africa à Dakar, et installation certifiée Tier IV Constructed Facility (Accra #1, Phase 1) à Accra."

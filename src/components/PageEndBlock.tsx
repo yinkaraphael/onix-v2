@@ -1,5 +1,6 @@
 import React from 'react';
 import { Calendar, MessageSquare } from 'lucide-react';
+import { EntranceSection } from './EntranceSection';
 
 interface PageEndBlockProps {
   onOpenTourModal: () => void;
@@ -16,7 +17,7 @@ export const PageEndBlock: React.FC<PageEndBlockProps> = ({
 }) => {
   return (
     <section className={`bg-[#151515] text-white py-14 sm:py-16 lg:py-20 relative overflow-hidden ${className}`}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10 text-center">
+      <EntranceSection className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10 text-center">
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white font-['Montserrat',sans-serif] text-balance">
           See the Accra facility for yourself.
         </h2>
@@ -29,9 +30,9 @@ export const PageEndBlock: React.FC<PageEndBlockProps> = ({
           <button
             type="button"
             onClick={onOpenTourModal}
-            className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 bg-[#B12D24] hover:bg-black text-white font-semibold rounded-full transition-colors flex items-center justify-center gap-2.5 text-base whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] cursor-pointer"
+            className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 bg-[#B12D24] hover:bg-white text-white hover:text-black font-semibold rounded-full transition-colors flex items-center justify-center gap-2.5 text-base whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] cursor-pointer"
           >
-            <Calendar className="w-5 h-5" />
+            <Calendar className="w-5 h-5 shrink-0" />
             <span>Request a tour</span>
           </button>
 
@@ -50,7 +51,7 @@ export const PageEndBlock: React.FC<PageEndBlockProps> = ({
           <span className="font-semibold text-white">What you&apos;ll see:</span> power protection systems, data halls, and the Meet-Me Room.{' '}
           <span className="font-semibold text-white">After you send a request:</span> our team replies to confirm your preferred format, timing, and site access details.
         </div>
-      </div>
+      </EntranceSection>
     </section>
   );
 };

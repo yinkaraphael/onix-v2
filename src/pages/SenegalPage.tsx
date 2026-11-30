@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PageRoute } from '../utils/routes';
+import { EntranceSection } from '../components/EntranceSection';
 import {
   DAKAR_PHONE,
   DAKAR_TEL,
@@ -54,7 +55,7 @@ export const SenegalPage: React.FC<SenegalPageProps> = ({
     <div className="space-y-0" lang="fr">
       {/* 1. En-tête / Bannière Sénégal */}
       <section className="bg-white pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-4xl space-y-5">
             <p className="text-sm sm:text-base font-bold text-[#B12D24] tracking-wide">
               Bienvenue chez Onix
@@ -96,12 +97,12 @@ export const SenegalPage: React.FC<SenegalPageProps> = ({
               Visite sur place à Dakar ou présentation en visioconférence en direct : découvrez les espaces d&apos;hébergement et les options d&apos;interconnexion. Après votre demande, notre équipe à Dakar vous répond pour convenir du format et des modalités d&apos;accès.
             </p>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* 2. Ce que propose Onix à Dakar (sans aucune étiquette Tier sur Dakar) */}
       <section className="py-14 sm:py-16 lg:py-20 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
               Ce que vous trouverez à Dakar
@@ -145,12 +146,12 @@ export const SenegalPage: React.FC<SenegalPageProps> = ({
               </p>
             </div>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* 3. Distinction claire entre Dakar et Accra Tier IV */}
       <section className="py-14 sm:py-16 lg:py-20 bg-white border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="bg-[#151515] text-white rounded-3xl p-7 sm:p-11 lg:p-14">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-4">
@@ -200,12 +201,12 @@ export const SenegalPage: React.FC<SenegalPageProps> = ({
               </div>
             </div>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* 4. Contact & Formulaire Dakar */}
       <section className="py-14 sm:py-16 lg:py-20 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 border border-slate-200/80">
               {submitted ? (
@@ -386,12 +387,12 @@ export const SenegalPage: React.FC<SenegalPageProps> = ({
               </div>
             </div>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* 5. Bloc de fin de page en français */}
       <section className="bg-[#151515] text-white py-16 lg:py-20 text-center">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <EntranceSection className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold font-['Montserrat',sans-serif]">
             Planifier une visite à Dakar ou en visioconférence.
           </h2>
@@ -414,7 +415,7 @@ export const SenegalPage: React.FC<SenegalPageProps> = ({
               <span>Parler à notre équipe</span>
             </a>
           </div>
-        </div>
+        </EntranceSection>
       </section>
     </div>
   );

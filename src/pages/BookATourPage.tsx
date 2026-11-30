@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PageRoute } from '../utils/routes';
+import { EntranceSection } from '../components/EntranceSection';
 import { ACCRA_PHONE, ACCRA_TEL } from '../data/siteContent';
 import { Video, MapPin, CheckCircle2, Send, MessageSquare } from 'lucide-react';
 
@@ -40,7 +41,7 @@ export const BookATourPage: React.FC<BookATourPageProps> = ({ onNavigate }) => {
     <div className="space-y-0">
       {/* Hero */}
       <section className="bg-white pt-12 pb-14 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-3xl space-y-4">
             <p className="text-xs sm:text-sm font-bold text-[#B12D24] uppercase tracking-wider">
               Request a facility walkthrough
@@ -52,12 +53,12 @@ export const BookATourPage: React.FC<BookATourPageProps> = ({ onNavigate }) => {
               Walk through the power protection rooms, the data halls, and the carrier-neutral Meet-Me Room, and speak directly with the engineers who operate the site.
             </p>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* Main Grid */}
       <section className="py-12 lg:py-16 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Form */}
             <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-9 border border-slate-200/80">
@@ -310,7 +311,7 @@ export const BookATourPage: React.FC<BookATourPageProps> = ({ onNavigate }) => {
               </div>
             </div>
           </div>
-        </div>
+        </EntranceSection>
       </section>
     </div>
   );

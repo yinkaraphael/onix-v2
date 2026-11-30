@@ -50,26 +50,24 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
 
     const totalDelay = delayMs + staggerIndex * (window.innerWidth < 768 ? 60 : 100);
 
-    // 20% viewport threshold with -50px margin
+    let timerId: ReturnType<typeof setTimeout> | undefined;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           if (totalDelay > 0) {
-            const timer = setTimeout(() => {
+            timerId = setTimeout(() => {
               setIsVisible(true);
             }, totalDelay);
-            return () => clearTimeout(timer);
           } else {
             setIsVisible(true);
           }
-          if (ref.current) {
-            observer.unobserve(ref.current);
-          }
+          observer.disconnect();
         }
       },
       {
         threshold: 0.01,
-        rootMargin: '0px 0px -10px 0px',
+        rootMargin: '0px 0px -12px 0px',
       }
     );
 
@@ -78,6 +76,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
     }
 
     return () => {
+      if (timerId) clearTimeout(timerId);
       window.removeEventListener('resize', checkMobile);
       mediaQuery.removeEventListener('change', handleMotionChange);
       observer.disconnect();
@@ -93,22 +92,23 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
     );
   }
 
-  // Mobile uses 350ms duration & 16px offset; Desktop uses 650ms duration & 30px offset
-  const durationClass = isMobile ? 'duration-350 ease-out' : 'duration-650 ease-out';
-  
+  const durationClass = isMobile
+    ? 'duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
+    : 'duration-[620ms] ease-[cubic-bezier(0.16,1,0.3,1)]';
+
   const getTransformClasses = () => {
     if (isVisible) {
       return 'opacity-100 translate-y-0 translate-x-0 scale-100';
     }
     switch (direction) {
       case 'up':
-        return isMobile ? 'opacity-0 translate-y-4 scale-[0.99]' : 'opacity-0 translate-y-[30px] scale-[0.99]';
+        return isMobile ? 'opacity-0 translate-y-4' : 'opacity-0 translate-y-6';
       case 'down':
-        return isMobile ? 'opacity-0 -translate-y-4' : 'opacity-0 -translate-y-[30px]';
+        return isMobile ? 'opacity-0 -translate-y-4' : 'opacity-0 -translate-y-6';
       case 'left':
-        return isMobile ? 'opacity-0 translate-x-4' : 'opacity-0 translate-x-[30px]';
+        return isMobile ? 'opacity-0 translate-x-4' : 'opacity-0 translate-x-6';
       case 'right':
-        return isMobile ? 'opacity-0 -translate-x-4' : 'opacity-0 -translate-x-[30px]';
+        return isMobile ? 'opacity-0 -translate-x-4' : 'opacity-0 -translate-x-6';
       case 'none':
       default:
         return 'opacity-0 scale-95';
@@ -120,7 +120,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
     {
       id,
       ref,
-      className: `transition-all transform will-change-[transform,opacity] ${durationClass} ${getTransformClasses()} ${className}`,
+      className: `transition-[transform,opacity] will-change-[transform,opacity] ${durationClass} ${getTransformClasses()} ${className}`,
     },
     children
   );

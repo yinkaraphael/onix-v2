@@ -27,7 +27,10 @@ export const EntranceSection: React.FC<EntranceSectionProps> = ({
 
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotion(mediaQuery.matches);
-    const handleMotionChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    const handleMotionChange = (e: MediaQueryListEvent) => {
+      setReducedMotion(e.matches);
+      if (e.matches) setIsVisible(true);
+    };
     mediaQuery.addEventListener('change', handleMotionChange);
 
     if (mediaQuery.matches) {
@@ -38,20 +41,20 @@ export const EntranceSection: React.FC<EntranceSectionProps> = ({
       };
     }
 
-    // 20% viewport threshold requirement with -50px rootMargin
+    let timerId: ReturnType<typeof setTimeout> | undefined;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           if (delayMs > 0) {
-            const timer = setTimeout(() => setIsVisible(true), delayMs);
-            return () => clearTimeout(timer);
+            timerId = setTimeout(() => setIsVisible(true), delayMs);
           } else {
             setIsVisible(true);
           }
-          if (ref.current) observer.unobserve(ref.current);
+          observer.disconnect();
         }
       },
-      { threshold: 0.01, rootMargin: '0px 0px -10px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px -12px 0px' }
     );
 
     if (ref.current) {
@@ -59,6 +62,7 @@ export const EntranceSection: React.FC<EntranceSectionProps> = ({
     }
 
     return () => {
+      if (timerId) clearTimeout(timerId);
       window.removeEventListener('resize', checkMobile);
       mediaQuery.removeEventListener('change', handleMotionChange);
       observer.disconnect();
@@ -73,19 +77,20 @@ export const EntranceSection: React.FC<EntranceSectionProps> = ({
     );
   }
 
-  // Mobile: 350ms duration, 16px offset; Desktop: 650ms duration, 30px offset
-  const durationClass = isMobile ? 'duration-350 ease-out' : 'duration-650 ease-out';
+  const durationClass = isMobile
+    ? 'duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
+    : 'duration-[620ms] ease-[cubic-bezier(0.16,1,0.3,1)]';
   const transformClass = isVisible
-    ? 'opacity-100 translate-y-0 scale-100'
+    ? 'opacity-100 translate-y-0'
     : isMobile
-    ? 'opacity-0 translate-y-4 scale-[0.99]'
-    : 'opacity-0 translate-y-[30px] scale-[0.99]';
+    ? 'opacity-0 translate-y-4'
+    : 'opacity-0 translate-y-6';
 
   return (
     <div
       id={id}
       ref={ref}
-      className={`transition-all transform will-change-[transform,opacity] ${durationClass} ${transformClass} ${className}`}
+      className={`transition-[transform,opacity] will-change-[transform,opacity] ${durationClass} ${transformClass} ${className}`}
     >
       {children}
     </div>

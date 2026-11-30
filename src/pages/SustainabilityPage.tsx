@@ -1,6 +1,7 @@
 import React from 'react';
 import { PageRoute } from '../utils/routes';
 import { PageEndBlock } from '../components/PageEndBlock';
+import { EntranceSection } from '../components/EntranceSection';
 import { Sun, Wind, Droplets, Recycle, BatteryCharging, Calendar, MessageSquare } from 'lucide-react';
 
 interface SustainabilityPageProps {
@@ -16,7 +17,7 @@ export const SustainabilityPage: React.FC<SustainabilityPageProps> = ({
     <div className="space-y-0">
       {/* Hero */}
       <section className="bg-white pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-4xl space-y-5">
             <p className="text-xs sm:text-sm font-bold text-emerald-800 uppercase tracking-wider">
               Resource &amp; Power Architecture
@@ -30,12 +31,12 @@ export const SustainabilityPage: React.FC<SustainabilityPageProps> = ({
               Here is how our Accra facility approaches daytime solar integration, cooling efficiency, water sourcing, and ongoing energy storage evaluation. Verified operating figures are published only once formally confirmed.
             </p>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* What we built */}
       <section className="py-14 sm:py-16 lg:py-20 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
               Facility systems in place
@@ -91,12 +92,12 @@ export const SustainabilityPage: React.FC<SustainabilityPageProps> = ({
               </p>
             </div>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* Transparent Measurement Policy */}
       <section className="py-14 sm:py-16 lg:py-20 bg-white border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+        <EntranceSection className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
           <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
             Published environmental figures &amp; ESG reporting
           </h2>
@@ -121,12 +122,12 @@ export const SustainabilityPage: React.FC<SustainabilityPageProps> = ({
               <span>Talk to an engineer</span>
             </button>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* Next Evaluation */}
       <section className="py-16 lg:py-20 bg-slate-900 text-white border-b border-slate-800">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 text-center space-y-5">
+        <EntranceSection className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 text-center space-y-5">
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-amber-300 uppercase tracking-wider">
             <BatteryCharging className="w-5 h-5" />
             <span>Under Engineering Evaluation</span>
@@ -137,7 +138,7 @@ export const SustainabilityPage: React.FC<SustainabilityPageProps> = ({
           <p className="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
             Onix continues to evaluate energy storage options to complement daytime solar generation. Firm capacities and target dates will only be shared once engineered and committed.
           </p>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* Page-End Block */}

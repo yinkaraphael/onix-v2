@@ -1,7 +1,9 @@
 import React from 'react';
 import { PageRoute } from '../utils/routes';
+import { getAssetUrl } from '../utils/assets';
 import { CERTIFICATES, UPTIME_ACCRA_URL, LINX_ACCRA_URL } from '../data/siteContent';
 import { PageEndBlock } from '../components/PageEndBlock';
+import { EntranceSection } from '../components/EntranceSection';
 import { Award, ExternalLink, Calendar, MessageSquare, ShieldCheck } from 'lucide-react';
 
 interface CertificationPageProps {
@@ -13,30 +15,50 @@ export const CertificationPage: React.FC<CertificationPageProps> = ({
   onNavigate,
   onOpenTourModal,
 }) => {
+  const heroBgUrl = getAssetUrl('/assets/aistudio/ONIX_DATA_CENTER-_KEELSON_STUDIOS-85_f46d3fb9.jpg');
+
   return (
-    <div className="space-y-0">
-      {/* Hero */}
-      <section className="bg-white pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
-          <div className="max-w-4xl space-y-5">
-            <p className="text-xs sm:text-sm font-bold text-[#B12D24] uppercase tracking-wider">
+    <div className="space-y-0 bg-white">
+      {/* Full-Screen Hero matching Facility Hero Style */}
+      <section className="relative -mt-16 sm:-mt-20 min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-20 bg-[#0B1222] text-white overflow-hidden">
+        <img
+          src={heroBgUrl}
+          alt="Protected power distribution infrastructure inside Onix Accra Tier IV Constructed Facility"
+          referrerPolicy="no-referrer"
+          className="hero-ken-burns absolute inset-0 w-full h-full object-cover object-center"
+        />
+
+        {/* Measured dark scrims ensuring WCAG AA contrast for white typography */}
+        <div className="absolute inset-0 bg-[#09101D]/45" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#09101D]/88 via-[#09101D]/60 to-[#09101D]/30"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#09101D]/82 via-transparent to-[#09101D]/45"
+          aria-hidden="true"
+        />
+
+        <EntranceSection className="relative z-10 w-full max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+          <div className="max-w-4xl space-y-6">
+            <p className="text-sm sm:text-base font-semibold tracking-wide text-slate-200">
               Independent Records &amp; Facility Scope
             </p>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl 2xl:text-6xl font-extrabold text-slate-900 font-['Montserrat',sans-serif] tracking-tight text-balance leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[58px] font-extrabold text-white font-['Montserrat',sans-serif] tracking-tight text-balance leading-[1.08]">
               Certified by independent bodies, with scope clearly stated
             </h1>
 
-            <p className="text-lg sm:text-xl lg:text-2xl text-slate-600 leading-relaxed max-w-3xl">
+            <p className="text-base sm:text-xl lg:text-2xl text-slate-100/90 leading-relaxed max-w-3xl">
               Onix Accra #1, Phase 1 holds an Uptime Institute Tier IV Constructed Facility award. Compliance and audit teams can inspect original documentation on request during a tour or engineering review.
             </p>
 
-            <div className="pt-1 flex flex-wrap gap-5">
+            <div className="flex flex-wrap gap-x-6 gap-y-2.5">
               <a
                 href={UPTIME_ACCRA_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#B12D24] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] rounded"
+                className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-slate-200 hover:text-white underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
               >
                 <span>Check Onix Accra #1, Phase 1 on Uptime Institute</span>
                 <ExternalLink className="w-4 h-4 shrink-0" />
@@ -46,19 +68,39 @@ export const CertificationPage: React.FC<CertificationPageProps> = ({
                 href={LINX_ACCRA_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#243F87] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#243F87] rounded"
+                className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-slate-200 hover:text-white underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
               >
                 <span>View LINX Accra network record</span>
                 <ExternalLink className="w-4 h-4 shrink-0" />
               </a>
             </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <button
+                type="button"
+                onClick={onOpenTourModal}
+                className="min-h-[48px] px-7 py-3.5 bg-[#B12D24] hover:bg-white text-white hover:text-black font-semibold rounded-full transition-colors text-base flex items-center justify-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1222]"
+              >
+                <Calendar className="w-5 h-5 shrink-0" />
+                <span>Request a tour</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('contact')}
+                className="min-h-[48px] px-7 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 backdrop-blur-sm font-semibold rounded-full transition-colors text-base flex items-center justify-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1222]"
+              >
+                <MessageSquare className="w-5 h-5 shrink-0" />
+                <span>Talk to an engineer</span>
+              </button>
+            </div>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* Verified Accreditation Record & Distinction */}
       <section className="py-14 lg:py-20 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 space-y-8">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {CERTIFICATES.map((cert) => (
               <div
@@ -173,7 +215,7 @@ export const CertificationPage: React.FC<CertificationPageProps> = ({
               </div>
             </div>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* Page-End Block */}

@@ -1,12 +1,24 @@
 import React from 'react';
 import { PageRoute } from '../utils/routes';
+import { getAssetUrl } from '../utils/assets';
 import {
   LEADERSHIP_OVERVIEW,
   UPTIME_ACCRA_URL,
   LINX_ACCRA_URL,
 } from '../data/siteContent';
 import { PageEndBlock } from '../components/PageEndBlock';
-import { ExternalLink } from 'lucide-react';
+import { EntranceSection } from '../components/EntranceSection';
+import {
+  ExternalLink,
+  Calendar,
+  MessageSquare,
+  ArrowUpRight,
+  ShieldCheck,
+  Globe,
+  Sun,
+  Network,
+  Briefcase,
+} from 'lucide-react';
 
 interface AboutPageProps {
   onNavigate: (page: PageRoute) => void;
@@ -17,91 +29,239 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   onNavigate,
   onOpenTourModal,
 }) => {
+  const heroBgUrl = getAssetUrl('/assets/aistudio/ONIX_DATA_CENTER-_KEELSON_STUDIOS-2_364fee3f.jpg');
+
   return (
-    <div className="space-y-0">
-      {/* Hero */}
-      <section className="bg-white pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
-          <div className="max-w-4xl space-y-5">
-            <p className="text-xs sm:text-sm font-bold text-[#B12D24] uppercase tracking-wider">
+    <div className="space-y-0 bg-white">
+      {/* Full-Screen Hero matching Facility Hero Style */}
+      <section className="relative -mt-16 sm:-mt-20 min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-20 bg-[#0B1222] text-white overflow-hidden">
+        <img
+          src={heroBgUrl}
+          alt="Full exterior view of the Onix Data Centres campus building in Accra, Ghana"
+          referrerPolicy="no-referrer"
+          className="hero-ken-burns absolute inset-0 w-full h-full object-cover object-center"
+        />
+
+        {/* Measured dark scrims ensuring WCAG AA contrast for white typography */}
+        <div className="absolute inset-0 bg-[#09101D]/45" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#09101D]/88 via-[#09101D]/60 to-[#09101D]/30"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#09101D]/82 via-transparent to-[#09101D]/45"
+          aria-hidden="true"
+        />
+
+        <EntranceSection className="relative z-10 w-full max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+          <div className="max-w-4xl space-y-6">
+            <p className="text-sm sm:text-base font-semibold tracking-wide text-slate-200">
               About Onix Data Centres
             </p>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 font-['Montserrat',sans-serif] tracking-tight text-balance leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[58px] font-extrabold text-white font-['Montserrat',sans-serif] tracking-tight text-balance leading-[1.08]">
               Tier IV colocation in Accra and carrier-neutral colocation in Dakar.
             </h1>
 
-            <p className="text-lg sm:text-xl lg:text-2xl text-slate-600 leading-relaxed max-w-3xl">
+            <p className="text-base sm:text-xl lg:text-2xl text-slate-100/90 leading-relaxed max-w-3xl">
               Onix operates critical infrastructure across two West African sites: Onix Accra #1, Phase 1 (an Uptime Institute Tier IV Constructed Facility) and carrier-neutral colocation at the 2Africa cable landing station in Dakar.
             </p>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <button
+                type="button"
+                onClick={onOpenTourModal}
+                className="min-h-[48px] px-7 py-3.5 bg-[#B12D24] hover:bg-white text-white hover:text-black font-semibold rounded-full transition-colors text-base flex items-center justify-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1222]"
+              >
+                <Calendar className="w-5 h-5 shrink-0" />
+                <span>Request a tour</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('contact')}
+                className="min-h-[48px] px-7 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 backdrop-blur-sm font-semibold rounded-full transition-colors text-base flex items-center justify-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1222]"
+              >
+                <MessageSquare className="w-5 h-5 shrink-0" />
+                <span>Talk to our team</span>
+              </button>
+            </div>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
-      {/* Accra and Dakar Overview */}
-      <section className="py-14 sm:py-16 lg:py-20 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-4 space-y-3">
-              <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
-                Two West African hubs, clearly defined
-              </h2>
-            </div>
+      {/* Accra and Dakar Overview — Clean Bento Grid (+25% section height) */}
+      <section className="py-24 sm:py-28 lg:py-36 bg-slate-50 border-b border-slate-200">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 space-y-10 sm:space-y-12">
+          <div className="max-w-3xl space-y-3">
+            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif] tracking-tight text-balance">
+              Two West African hubs, clearly defined
+            </h2>
+          </div>
 
-            <div className="lg:col-span-8 bg-white rounded-3xl p-7 sm:p-9 space-y-5 text-base sm:text-lg text-slate-700 leading-relaxed border border-slate-200/80">
-              <p>
-                In Greater Accra, Onix operates Onix Accra #1 at Amrahia-Katamanso on raised ground outside central city congestion, pairing layered power protection with on-site solar generation, business continuity workspace, and carrier-neutral Meet-Me Room connectivity including{' '}
-                <a
-                  href={LINX_ACCRA_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-semibold text-[#243F87] hover:underline inline-flex items-center gap-1"
-                >
-                  <span>LINX Accra</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-                . Phase 1 is certified by{' '}
-                <a
-                  href={UPTIME_ACCRA_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-semibold text-[#B12D24] hover:underline inline-flex items-center gap-1"
-                >
-                  <span>Uptime Institute as a Tier IV Constructed Facility</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-                .
-              </p>
-              <p>
-                In Dakar, Senegal, Onix provides carrier-neutral colocation at the 2Africa subsea cable landing station. For deployments that specifically require Tier IV certification, our Accra facility serves that workload.
-              </p>
-
-              <div className="pt-5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm sm:text-base">
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#B12D24]">
-                    Accra, Ghana
-                  </div>
-                  <div className="font-bold text-slate-900 mt-1">
-                    Onix Accra #1, Phase 1 — Tier IV Constructed Facility
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+            {/* Bento Card 1 (Featured Wide Tile): Accra */}
+            <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 lg:p-11 flex flex-col justify-between gap-7">
+              <div className="space-y-5">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#B12D24] flex items-center justify-center shrink-0">
+                      <ShieldCheck className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                        Onix Accra, Tier IV Constructed Facility
+                      </h3>
+                    </div>
                   </div>
                 </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#243F87]">
-                    Dakar, Senegal
-                  </div>
-                  <div className="font-bold text-slate-900 mt-1">
-                    Carrier-neutral colocation at the 2Africa cable landing station
-                  </div>
-                </div>
+
+                <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+                  In Greater Accra, Onix operates Onix Accra #1 at Amrahia-Katamanso on raised ground outside central city congestion, pairing layered power protection with on-site solar generation, business continuity workspace, and carrier-neutral Meet-Me Room connectivity including{' '}
+                  <a
+                    href={LINX_ACCRA_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-[#243F87] hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>LINX Accra</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  . Phase 1 is certified by{' '}
+                  <a
+                    href={UPTIME_ACCRA_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-[#B12D24] hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>Uptime Institute as a Tier IV Constructed Facility</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  .
+                </p>
+              </div>
+
+              <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('the-facility')}
+                  className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-slate-900 hover:text-[#B12D24] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] rounded"
+                >
+                  <span>Explore the Accra facility</span>
+                  <ArrowUpRight className="w-4 h-4 shrink-0" />
+                </button>
+                <span className="text-xs sm:text-sm text-slate-500 font-medium">
+                  Amrahia-Katamanso · Greater Accra
+                </span>
               </div>
             </div>
+
+            {/* Bento Card 2: Dakar */}
+            <div className="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-10 lg:p-11 flex flex-col justify-between gap-7">
+              <div className="space-y-5">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#243F87] flex items-center justify-center shrink-0">
+                    <Globe className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                      Carrier-neutral colocation at 2Africa landing
+                    </h3>
+                  </div>
+                </div>
+
+                <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+                  In Dakar, Senegal, Onix provides carrier-neutral colocation at the 2Africa subsea cable landing station. For deployments that specifically require Tier IV certification, our Accra facility serves that workload.
+                </p>
+              </div>
+
+              <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('fr-senegal')}
+                  className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#243F87] hover:text-slate-900 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#243F87] rounded"
+                >
+                  <span>View Dakar page (FR)</span>
+                  <ArrowUpRight className="w-4 h-4 shrink-0" />
+                </button>
+                <span className="text-xs sm:text-sm text-slate-500 font-medium">
+                  2Africa landing station
+                </span>
+              </div>
+            </div>
+
+            {/* Bento Card 3: Layered Power & Solar */}
+            <button
+              type="button"
+              onClick={() => onNavigate('sustainability')}
+              className="lg:col-span-4 bg-white rounded-3xl p-7 sm:p-8 lg:p-9 text-left flex flex-col justify-between gap-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24]"
+            >
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between">
+                  <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+                    <Sun className="w-5 h-5" />
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-slate-400" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                  On-site solar &amp; layered power
+                </h3>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Ground-mounted solar generation integrated with utility feeders, static UPS bridging, and standby diesel generators.
+                </p>
+              </div>
+            </button>
+
+            {/* Bento Card 4: Carrier-Neutral Meet-Me Room */}
+            <button
+              type="button"
+              onClick={() => onNavigate('solutions')}
+              className="lg:col-span-4 bg-white rounded-3xl p-7 sm:p-8 lg:p-9 text-left flex flex-col justify-between gap-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#243F87]"
+            >
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between">
+                  <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#243F87] flex items-center justify-center">
+                    <Network className="w-5 h-5" />
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-slate-400" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                  Meet-Me Room &amp; LINX Accra
+                </h3>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Carrier-neutral interconnection with diverse underground fiber entry routes and local exchange peering.
+                </p>
+              </div>
+            </button>
+
+            {/* Bento Card 5: Business Continuity Workspace */}
+            <button
+              type="button"
+              onClick={() => onNavigate('banks-fintech')}
+              className="lg:col-span-4 bg-white rounded-3xl p-7 sm:p-8 lg:p-9 text-left flex flex-col justify-between gap-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24]"
+            >
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between">
+                  <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center">
+                    <Briefcase className="w-5 h-5" />
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-slate-400" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                  Business continuity workspace
+                </h3>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  On-site recovery office space at our raised Amrahia-Katamanso campus alongside hosted production racks.
+                </p>
+              </div>
+            </button>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* Leadership & Functional Teams (Clean Text Layout) */}
       <section className="py-14 sm:py-16 lg:py-20 bg-white border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
               Leadership &amp; operations teams
@@ -143,60 +303,60 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </div>
             ))}
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
-      {/* Operating Commitments */}
-      <section className="py-14 sm:py-16 lg:py-20 bg-slate-900 text-white border-b border-slate-800">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+      {/* Operating Commitments — White Background */}
+      <section className="py-14 sm:py-16 lg:py-20 bg-white text-slate-900 border-b border-slate-200">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-3xl mb-10 sm:mb-12">
-            <h2 className="text-2xl sm:text-4xl font-bold font-['Montserrat',sans-serif] text-white">
+            <h2 className="text-2xl sm:text-4xl font-bold font-['Montserrat',sans-serif] text-slate-900">
               How we work with buyer teams
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
-              <div className="text-[#dd625a] font-bold text-lg tabular-nums">01</div>
-              <h3 className="text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] text-white">
+            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-7 space-y-3">
+              <div className="text-[#B12D24] font-bold text-lg tabular-nums">01</div>
+              <h3 className="text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] text-slate-900">
                 Show the plant in person
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 We encourage procurement, IT, and risk teams to inspect our power rooms, data halls, and Meet-Me Room directly or via live video.
               </p>
             </div>
 
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
-              <div className="text-[#dd625a] font-bold text-lg tabular-nums">02</div>
-              <h3 className="text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] text-white">
+            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-7 space-y-3">
+              <div className="text-[#B12D24] font-bold text-lg tabular-nums">02</div>
+              <h3 className="text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] text-slate-900">
                 Direct engineering conversations
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 Speak directly with technical staff about rack densities, fiber entry, and facility operations via phone, email, or WhatsApp.
               </p>
             </div>
 
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
-              <div className="text-[#dd625a] font-bold text-lg tabular-nums">03</div>
-              <h3 className="text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] text-white">
+            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-7 space-y-3">
+              <div className="text-[#B12D24] font-bold text-lg tabular-nums">03</div>
+              <h3 className="text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] text-slate-900">
                 Clear site scope
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 Accra and Dakar are presented distinctly so buyers see clearly where Tier IV certification applies and where carrier-neutral landing access applies.
               </p>
             </div>
 
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-7 space-y-3">
-              <div className="text-[#dd625a] font-bold text-lg tabular-nums">04</div>
-              <h3 className="text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] text-white">
+            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-7 space-y-3">
+              <div className="text-[#B12D24] font-bold text-lg tabular-nums">04</div>
+              <h3 className="text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] text-slate-900">
                 Scoped commercial quotes
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 Contract terms, service-level agreements, and recurring charges are scoped against your exact rack and connectivity requirements.
               </p>
             </div>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* Page-End Block */}

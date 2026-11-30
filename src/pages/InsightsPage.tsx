@@ -1,6 +1,7 @@
 import React from 'react';
 import { PageRoute } from '../utils/routes';
 import { PageEndBlock } from '../components/PageEndBlock';
+import { EntranceSection } from '../components/EntranceSection';
 import { PowerStoryDiagram } from '../components/PowerStoryDiagram';
 import { UPTIME_ACCRA_URL, LINX_ACCRA_URL } from '../data/siteContent';
 import { ExternalLink, Calendar, MessageSquare, FileCheck2 } from 'lucide-react';
@@ -18,7 +19,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
     <div className="space-y-0">
       {/* Hero */}
       <section className="bg-white pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-slate-200">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-4xl space-y-5">
             <p className="text-xs sm:text-sm font-bold text-[#B12D24] uppercase tracking-wider">
               Technical Briefings &amp; Verified Records
@@ -32,13 +33,13 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
               Placeholder articles and sample telemetry logs have been removed pending engineering review. Explore our independent external records and illustrative power handover below, or speak with our team for site documentation.
             </p>
           </div>
-        </div>
+        </EntranceSection>
       </section>
 
       {/* External Verifiable Records */}
       <section className="py-14 lg:py-20 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 space-y-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <EntranceSection className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/80 flex flex-col justify-between space-y-6">
               <div className="space-y-3">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#B12D24]">
@@ -84,13 +85,13 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                 <ExternalLink className="w-4 h-4 shrink-0" />
               </a>
             </div>
-          </div>
+          </EntranceSection>
 
-          {/* Illustrative Power Handover */}
+          {/* Illustrative Power Handover (has built-in Bento viewport animation) */}
           <PowerStoryDiagram />
 
           {/* Direct request callout instead of fictional pack downloads */}
-          <div className="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <EntranceSection className="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
                 <FileCheck2 className="w-4 h-4 text-[#B12D24]" />
@@ -121,7 +122,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({
                 <span>Talk to an engineer</span>
               </button>
             </div>
-          </div>
+          </EntranceSection>
         </div>
       </section>
 

@@ -101,6 +101,7 @@ export default function App() {
       case 'banks-fintech':
         return (
           <BuyerPage
+            key="banks-fintech"
             category="banks-fintech"
             onNavigate={navigateTo}
             onOpenTourModal={() => setIsTourModalOpen(true)}
@@ -110,6 +111,7 @@ export default function App() {
       case 'networks-content':
         return (
           <BuyerPage
+            key="networks-content"
             category="networks-content"
             onNavigate={navigateTo}
             onOpenTourModal={() => setIsTourModalOpen(true)}
@@ -119,6 +121,7 @@ export default function App() {
       case 'enterprise':
         return (
           <BuyerPage
+            key="enterprise"
             category="enterprise"
             onNavigate={navigateTo}
             onOpenTourModal={() => setIsTourModalOpen(true)}
@@ -128,6 +131,7 @@ export default function App() {
       case 'moving-to-onix':
         return (
           <BuyerPage
+            key="moving-to-onix"
             category="moving-to-onix"
             onNavigate={navigateTo}
             onOpenTourModal={() => setIsTourModalOpen(true)}
@@ -148,6 +152,7 @@ export default function App() {
           <TheFacilityPage
             onNavigate={navigateTo}
             onOpenTourModal={() => setIsTourModalOpen(true)}
+            targetHash={currentRoute.hash}
           />
         );
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { PROOF_ITEMS } from '../data/siteContent';
+import { EntranceSection } from './EntranceSection';
 import { ExternalLink } from 'lucide-react';
 
 interface ProofStripProps {
@@ -13,7 +14,7 @@ export const ProofStrip: React.FC<ProofStripProps> = ({
 }) => {
   return (
     <section aria-label="Verified credentials" className={`bg-white pb-12 sm:pb-16 pt-2 ${className}`}>
-      <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+      <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
         <div className="bg-slate-50/70 p-6 sm:p-8 lg:p-10 rounded-3xl border border-slate-200/80 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 items-start">
           {PROOF_ITEMS.map((item) => (
             <div key={item.id} className="flex flex-col items-start text-left">
@@ -49,7 +50,7 @@ export const ProofStrip: React.FC<ProofStripProps> = ({
             </div>
           ))}
         </div>
-      </div>
+      </EntranceSection>
     </section>
   );
 };
