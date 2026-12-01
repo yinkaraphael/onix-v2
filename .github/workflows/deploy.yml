@@ -1,7 +1,10 @@
-name: Deploy to GitHub Pages (Manual Only)
+name: Deploy to GitHub Pages
 
-# Disabled automatic push deployment so private preview repositories are not published publicly by accident.
 on:
+  push:
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 permissions:

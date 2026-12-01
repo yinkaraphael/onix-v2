@@ -25,5 +25,5 @@ npm run preview
 ## GitHub Pages Deployment Notes
 
 - In **Repository Settings → Pages → Build and deployment → Source**, choose **GitHub Actions** (do not choose **Deploy from a branch / root**, as serving the unbuilt root `index.html` references `/src/main.tsx` and produces a blank screen).
-- `.github/workflows/deploy.yml` defaults to manual `workflow_dispatch:` so a private preview repo is not published publicly by accident. Trigger **Deploy to GitHub Pages (Manual Only)** from the Actions tab (or add `push: branches: [main]` when ready for automated deploys).
+- `.github/workflows/deploy.yml` automatically deploys the built `dist/` bundle to GitHub Pages whenever changes are pushed to `main` (or `master`), and also supports manual re-runs via `workflow_dispatch` from the Actions tab.
 - `vite.config.ts` and `public/404.html` automatically align Vite's `base` path (`steps.pages.outputs.base_path` in CI, `GITHUB_REPOSITORY`, or relative `./` with deferred SPA URL restoration) so direct loads and refreshes on nested routes such as `/fr/senegal` or `/the-facility` work cleanly under `<user>.github.io/<repo>/` as well as root/custom domains.
