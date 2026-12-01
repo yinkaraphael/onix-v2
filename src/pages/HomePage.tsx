@@ -16,6 +16,7 @@ import {
   Truck,
   ArrowUpRight,
   Check,
+  User,
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -32,8 +33,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 1. Hero Section */}
       <section className="relative bg-white pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-14 lg:pb-18">
         <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 relative z-10 text-center">
-          {/* Short readable Welcome line */}
-          <p className="text-lg font-bold text-[#B12D24] tracking-wide mb-3 sm:mb-4">
+          {/* Large Welcome line clearly above body text and just under headline */}
+          <p className="text-2xl sm:text-3xl lg:text-[42px] font-bold text-[#B12D24] tracking-tight leading-[1.15] font-['Montserrat',sans-serif] mb-2 sm:mb-3">
             Welcome to Onix
           </p>
 
@@ -44,7 +45,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           {/* Hero supporting copy */}
           <p className="mt-5 text-base sm:text-xl lg:text-2xl text-slate-600 max-w-3xl lg:max-w-4xl mx-auto leading-relaxed">
-            Explore how our Accra data centre is designed to keep critical equipment powered. Meet the team and see the facility in person or by live video.
+            A Tier IV Constructed Facility in Accra, designed to keep critical equipment powered. Meet the team and see the facility in person or by live video.
           </p>
 
           {/* Action hierarchy: Primary Request a tour + Secondary Talk to an engineer */}
@@ -75,8 +76,32 @@ export const HomePage: React.FC<HomePageProps> = ({
         </EntranceSection>
       </section>
 
-      {/* 2. Factual Proof Strip (Uptime Institute Tier IV Accra #1 Phase 1 & LINX Accra) */}
-      <ProofStrip onNavigateToCertification={() => onNavigate('certification')} />
+      {/* 2. Factual Proof Strip + Short Tier IV Minutes Callout */}
+      <ProofStrip
+        className="pb-5 sm:pb-6"
+        onNavigateToCertification={() => onNavigate('certification')}
+      />
+
+      <section aria-label="Tier IV availability summary" className="bg-white pb-12 sm:pb-16">
+        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl px-6 py-4 sm:px-8 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-sm sm:text-base text-slate-700 font-medium">
+              Tier IV is associated with about 26 minutes of downtime a year.{' '}
+              <span className="text-slate-500 font-normal">
+                (Applies to Onix Accra #1, Phase 1.)
+              </span>
+            </p>
+            <button
+              type="button"
+              onClick={() => onNavigate('the-facility', 'tier-iv-minutes')}
+              className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-[#B12D24] hover:text-black underline underline-offset-4 transition-colors shrink-0 self-start sm:self-auto cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] rounded"
+            >
+              <span>See what that means</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* 3. Illustrative Power Handover (Defaults to Grid cut — Bento grid has its own viewport stagger) */}
       <section className="py-14 lg:py-20 bg-[#F4F5F7]">
@@ -270,7 +295,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </EntranceSection>
       </section>
 
-      {/* 6. The Team (Clean text layout where staff photography is not yet cleared) */}
+      {/* 6. The Team (Swap-ready slots marked Draft until photos/names are confirmed) */}
       <section className="py-14 lg:py-20 bg-[#F8F9FA]">
         <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
           <EntranceSection className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-10">
@@ -279,7 +304,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Meet the operations team
               </h2>
               <p className="text-base sm:text-lg lg:text-xl text-slate-600 mt-2.5 leading-relaxed">
-                Speak directly with the engineering and operational leads responsible for power, interconnection, and audit readiness.
+                Ghanaian and African owned and operated. Speak directly with the engineering and operational leads responsible for power, interconnection, and audit readiness.
               </p>
             </div>
             <button
@@ -294,27 +319,47 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {LEADERSHIP_OVERVIEW.map((item, idx) => (
               <ScrollReveal key={idx} staggerIndex={idx} className="h-full">
-                <div className="bg-white rounded-3xl p-7 flex flex-col justify-between h-full border border-slate-200/80">
-                  <div>
-                    {item.name && (
+                <div className="bg-white rounded-3xl p-7 flex flex-col justify-between h-full border border-slate-200/80 gap-5">
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between gap-3">
+                      {item.photo ? (
+                        <img
+                          src={item.photo}
+                          alt={item.name}
+                          referrerPolicy="no-referrer"
+                          className="w-14 h-14 rounded-2xl object-cover shrink-0 bg-slate-100"
+                        />
+                      ) : (
+                        <div
+                          aria-label="Portrait photo placeholder"
+                          className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-400 shrink-0"
+                        >
+                          <User className="w-6 h-6" />
+                        </div>
+                      )}
+                      {item.isDraft && (
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                          Draft
+                        </span>
+                      )}
+                    </div>
+
+                    <div>
                       <h3 className="font-bold text-slate-900 text-lg sm:text-xl font-['Montserrat',sans-serif]">
                         {item.name}
                       </h3>
-                    )}
-                    <p
-                      className={`${
-                        item.name
-                          ? 'text-sm text-[#B12D24] font-semibold mt-1'
-                          : 'font-bold text-slate-900 text-lg sm:text-xl font-["Montserrat",sans-serif]'
-                      }`}
-                    >
-                      {item.role}
-                    </p>
-                    <p className="text-sm text-slate-600 mt-3 leading-relaxed">
-                      {item.summary}
+                      <p className="text-sm text-[#B12D24] font-semibold mt-0.5">
+                        {item.role}
+                      </p>
+                    </div>
+
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      <span className="font-semibold text-slate-900">Ask me about: </span>
+                      {item.askMeAbout}
                     </p>
                   </div>
-                  <div className="pt-4 mt-5 border-t border-slate-100 text-xs font-semibold text-slate-500">
+
+                  <div className="pt-4 border-t border-slate-100 text-xs font-medium text-slate-500">
                     {item.statusNote}
                   </div>
                 </div>
@@ -333,7 +378,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Also in Dakar, Senegal.
               </h2>
               <p className="text-sm sm:text-base text-blue-100 mt-1.5 max-w-2xl leading-relaxed">
-                Carrier-neutral colocation at the 2Africa cable landing station. For deployments requiring Uptime Institute Tier IV certification, see our Accra facility.
+                Carrier-neutral colocation at the 2Africa cable landing station. For deployments requiring the Uptime Institute Tier IV Constructed Facility award, see our Accra facility.
               </p>
             </div>
             <button

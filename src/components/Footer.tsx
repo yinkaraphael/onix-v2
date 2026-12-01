@@ -133,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('banks-fintech')}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   Banks &amp; fintech
                 </button>
@@ -142,7 +142,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('networks-content')}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   Networks &amp; content
                 </button>
@@ -151,7 +151,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('enterprise')}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   Enterprise &amp; public sector
                 </button>
@@ -160,7 +160,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('moving-to-onix')}
-                  className="text-[#e4817a] hover:text-white font-medium transition-colors text-left cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   See the migration plan →
                 </button>
@@ -169,7 +169,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('fr-senegal')}
-                  className="hover:text-white transition-colors text-left font-medium text-blue-300 cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   Dakar, Sénégal (FR)
                 </button>
@@ -187,7 +187,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('solutions', 'colocation')}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   Colocation
                 </button>
@@ -196,7 +196,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('solutions', 'interconnection')}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   Interconnection &amp; Meet-Me Room
                 </button>
@@ -205,7 +205,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('solutions', 'pricing')}
-                  className="text-amber-300 hover:text-white transition-colors text-left font-medium cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   Request a scoped quote
                 </button>
@@ -214,16 +214,16 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('the-facility', 'power')}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
-                  Illustrative power handover
+                  Four-layer power protection
                 </button>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={() => onNavigate('the-facility', 'specs')}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   Accra facility overview
                 </button>
@@ -241,7 +241,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('about')}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   About Onix &amp; Team
                 </button>
@@ -250,7 +250,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('certification')}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   Certification &amp; Records
                 </button>
@@ -259,7 +259,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('sustainability')}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   Sustainability (Solar &amp; Water)
                 </button>
@@ -268,7 +268,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
+                  className="text-slate-300 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   Talk to our team
                 </button>

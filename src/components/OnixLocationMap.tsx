@@ -286,6 +286,20 @@ export const OnixLocationMap: React.FC<OnixLocationMapProps> = ({
                 fill="none"
                 strokeLinecap="round"
               />
+              <text
+                x="560"
+                y="244"
+                fill="#64748B"
+                fontSize="12"
+                fontWeight="600"
+                letterSpacing="0.06em"
+              >
+                {selectedSite.id === 'accra-facility'
+                  ? 'DODOWA RD · AMRAHIA-KATAMANSO'
+                  : selectedSite.id === 'accra-office'
+                  ? 'ONYASIA CRESCENT · ACCRA'
+                  : '2AFRICA LANDING · DAKAR'}
+              </text>
             </svg>
 
             {/* Centered site pin */}
@@ -305,8 +319,10 @@ export const OnixLocationMap: React.FC<OnixLocationMapProps> = ({
 
             {/* Bottom action bar */}
             <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2 bg-white/95 backdrop-blur-sm rounded-2xl px-4 py-2.5 shadow-sm">
-              <span className="text-xs text-slate-600 font-medium">
-                Live Google Maps tiles require a Google Cloud project key in Settings.
+              <span className="text-xs text-slate-700 font-medium">
+                {selectedSite.id === 'accra-facility'
+                  ? 'Onix Accra #1, Amrahia-Katamanso, towards Dodowa, Greater Accra'
+                  : `${selectedSite.title} · ${selectedSite.address}`}
               </span>
               <a
                 href={googleMapsSearchUrl}
@@ -314,7 +330,7 @@ export const OnixLocationMap: React.FC<OnixLocationMapProps> = ({
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B12D24] hover:text-black transition-colors whitespace-nowrap shrink-0"
               >
-                <span>Open in Google Maps</span>
+                <span>View directions on Google Maps</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               </a>
             </div>

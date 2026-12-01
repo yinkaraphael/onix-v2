@@ -468,15 +468,96 @@ export const TheFacilityPage: React.FC<TheFacilityPageProps> = ({
           </div>
         </EntranceSection>
 
-        {/* Scope boundary callout */}
-        <EntranceSection className="bg-slate-50 border border-slate-200 rounded-3xl p-7 sm:p-9 space-y-3">
-          <div className="flex items-center gap-3 text-slate-900 font-semibold text-lg sm:text-xl">
-            <ShieldCheck className="w-6 h-6 text-[#B12D24] shrink-0" />
-            <h2 className="font-['Montserrat',sans-serif]">What a Tier IV facility does not do</h2>
+        {/* Tier IV in Minutes & Scope Boundary Comparison */}
+        <EntranceSection className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* What Tier IV means in minutes */}
+          <div
+            id="tier-iv-minutes"
+            className="scroll-mt-24 lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-7 sm:p-9 flex flex-col justify-between space-y-6"
+          >
+            <div className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
+                What Tier IV means in minutes
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Uptime Institute&apos;s Tier IV standard is associated with 99.995% availability for a building&apos;s critical power and cooling. Over a year, that leaves about 26 minutes. This describes how the facility is designed, not your applications, so your service agreement sets the commitment that applies to you. This applies to Onix Accra #1, Phase 1 only.
+              </p>
+            </div>
+
+            {/* Clean Tier Comparison Table + Visual Bars */}
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <th className="py-2.5 pr-4">Tier</th>
+                    <th className="py-2.5 pr-4">Availability</th>
+                    <th className="py-2.5">Downtime per year</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-sm sm:text-base tabular-nums">
+                  <tr>
+                    <td className="py-3.5 pr-4 font-semibold text-slate-700">Tier II</td>
+                    <td className="py-3.5 pr-4 text-slate-700">99.741%</td>
+                    <td className="py-3.5 text-slate-600">
+                      <div className="flex flex-col gap-1.5">
+                        <span>about 22 hours</span>
+                        <div className="h-2 w-full max-w-[180px] rounded-full bg-slate-100 overflow-hidden">
+                          <div className="h-full w-full rounded-full bg-slate-300" />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-3.5 pr-4 font-semibold text-slate-700">Tier III</td>
+                    <td className="py-3.5 pr-4 text-slate-700">99.982%</td>
+                    <td className="py-3.5 text-slate-600">
+                      <div className="flex flex-col gap-1.5">
+                        <span>about 1.6 hours</span>
+                        <div className="h-2 w-full max-w-[180px] rounded-full bg-slate-100 overflow-hidden">
+                          <div className="h-full w-[12%] rounded-full bg-slate-400" />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr className="bg-red-50/40">
+                    <td className="py-3.5 pr-4 pl-2 font-bold text-slate-900 rounded-l-xl">Tier IV</td>
+                    <td className="py-3.5 pr-4 font-bold text-[#B12D24]">99.995%</td>
+                    <td className="py-3.5 pr-2 font-semibold text-slate-900 rounded-r-xl">
+                      <div className="flex flex-col gap-1.5">
+                        <span>about 26 minutes</span>
+                        <div className="h-2 w-full max-w-[180px] rounded-full bg-slate-100 overflow-hidden">
+                          <div className="h-full w-[3%] rounded-full bg-[#B12D24]" />
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
+              Availability figures are the commonly quoted design targets for each tier, not a guarantee.
+            </p>
           </div>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Tier IV Constructed Facility certification applies specifically to physical infrastructure fault tolerance for Onix Accra #1, Phase 1 — continuous power paths, concurrent maintainability, cooling, and facility resilience. It does not replace application-level high availability, database clustering, off-site backups, or contractual SLA terms negotiated in your service agreement.
-          </p>
+
+          {/* Scope boundary callout */}
+          <div className="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-3xl p-7 sm:p-9 flex flex-col justify-between space-y-4">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3 text-slate-900 font-semibold text-lg sm:text-xl">
+                <ShieldCheck className="w-6 h-6 text-[#B12D24] shrink-0" />
+                <h2 className="font-['Montserrat',sans-serif]">What a Tier IV facility does not do</h2>
+              </div>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                The Tier IV Constructed Facility award applies specifically to physical infrastructure fault tolerance for Onix Accra #1, Phase 1 — continuous power paths, concurrent maintainability, cooling, and facility resilience.
+              </p>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                It does not replace application-level high availability, database clustering, off-site backups, or contractual SLA terms negotiated in your service agreement.
+              </p>
+            </div>
+            <div className="pt-4 border-t border-slate-200/80 text-xs sm:text-sm text-slate-500">
+              Applies to Onix Accra #1, Phase 1 only.
+            </div>
+          </div>
         </EntranceSection>
 
         {/* Facility Photo Gallery (placed directly after "What a Tier IV facility does not do") */}

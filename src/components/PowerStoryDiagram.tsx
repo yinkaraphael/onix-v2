@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Sun, Zap, Fuel } from 'lucide-react';
+import { Sun, Zap, Fuel, BatteryCharging } from 'lucide-react';
 import { animate, stagger } from 'animejs';
 
 type SimulationState = 'grid-cut' | 'daytime' | 'generator-running';
@@ -14,64 +14,82 @@ const SCENARIO_STEPS: Record<SimulationState, StepItem[]> = {
   'grid-cut': [
     {
       step: '1',
-      title: 'Grid feed drops or fluctuates',
-      detail:
-        'Automatic transfer switches isolate the utility line so grid instability does not enter the hall.',
+      title: 'Solar',
+      detail: 'Ground-mounted panels feed the site by day.',
     },
     {
       step: '2',
-      title: 'Static UPS bridges the load',
+      title: 'Utility grid',
       detail:
-        'The static UPS carries critical IT racks immediately, keeping power continuous with no break while generators spin up.',
+        'Monitored feeders, with automatic transfer switches that keep grid instability out of the hall.',
     },
     {
       step: '3',
-      title: 'Generators start and take over',
+      title: 'Static UPS',
       detail:
-        'Standby diesel generators start, synchronise, and assume the steady facility load from the UPS.',
+        'Carries your racks immediately, with no break, while generators start.',
+    },
+    {
+      step: '4',
+      title: 'Standby generators',
+      detail: 'Diesel units start, synchronise and take over the steady load.',
     },
   ],
   daytime: [
     {
       step: '1',
-      title: 'On-site solar offsets daytime load',
+      title: 'Solar',
       detail:
-        'When daylight is available, the facility solar array feeds directly into the building power distribution.',
+        'Ground-mounted panels supply clean daytime generation directly into site distribution.',
     },
     {
       step: '2',
-      title: 'Utility grid supports baseload',
+      title: 'Utility grid',
       detail:
-        'Dual utility feeders carry remaining demand while standby generators stay ready for automatic takeover.',
+        'Monitored feeders carry remaining baseload demand through automatic transfer switches.',
     },
     {
       step: '3',
-      title: 'Static UPS stays inline',
+      title: 'Static UPS',
       detail:
-        'The UPS conditions power continuously and stands ready to bridge any sudden grid interruption.',
+        'Conditions power continuously and stands inline to bridge any sudden grid interruption.',
+    },
+    {
+      step: '4',
+      title: 'Standby generators',
+      detail:
+        'Diesel units remain ready for automatic start and synchronisation whenever grid feeds drop.',
     },
   ],
   'generator-running': [
     {
       step: '1',
-      title: 'Utility feeders isolated',
+      title: 'Solar',
       detail:
-        'During extended utility outages, the facility runs isolated from the external electricity grid.',
+        'Feeds daytime generation into site power controls alongside backup generation when sunlight is available.',
     },
     {
       step: '2',
-      title: 'Synchronised generators carry the site',
+      title: 'Utility grid',
       detail:
-        'On-site diesel generators supply both IT equipment and cooling plant until stable utility power returns.',
+        'Automatic transfer switches keep the data hall isolated until utility feeders return and verify stable.',
     },
     {
       step: '3',
-      title: 'UPS protects every transition',
+      title: 'Static UPS',
       detail:
-        'When grid power is restored and verified stable, the UPS bridges the return handover without interrupting servers.',
+        'Bridges every handover between diesel generation and restored utility power with no break.',
+    },
+    {
+      step: '4',
+      title: 'Standby generators',
+      detail:
+        'Synchronised diesel units supply steady power for IT racks and cooling until grid power returns.',
     },
   ],
 };
+
+const LAYER_ICONS = [Sun, Zap, BatteryCharging, Fuel];
 
 export const PowerStoryDiagram: React.FC = () => {
   const [activeScenario, setActiveScenario] = useState<SimulationState>('grid-cut');
@@ -127,28 +145,24 @@ export const PowerStoryDiagram: React.FC = () => {
   }, [activeScenario, hasEntered]);
 
   const handoverSteps = SCENARIO_STEPS[activeScenario];
-  const [step1, step2, step3] = handoverSteps;
 
-  const anchorBadgeColor =
+  const primaryBadgeColor =
     activeScenario === 'grid-cut'
       ? 'bg-[#B12D24] text-white'
       : activeScenario === 'daytime'
       ? 'bg-amber-500 text-slate-950'
       : 'bg-[#243F87] text-white';
 
-  const ScenarioIcon =
-    activeScenario === 'grid-cut' ? Zap : activeScenario === 'daytime' ? Sun : Fuel;
-
   return (
     <div ref={containerRef} className="space-y-6">
-      {/* Top Bento Intro + Interactive Scenario Selector */}
+      {/* Top Intro + Interactive Scenario Selector */}
       <div className="bento-animate-tile bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10">
-        <div className="max-w-3xl space-y-3">
+        <div className="max-w-3xl space-y-2.5">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif] leading-tight text-balance">
             Four layers of power protection between a grid cut and your servers
           </h2>
           <p className="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed">
-            Solar generation, utility grid feeds, standby diesel generators, and static UPS bridging work in sequence. When utility power drops in Accra, the UPS bridges the handover immediately until generators take over the load.
+            Ground-mounted solar, monitored utility feeders, static UPS bridging, and standby diesel generators operate in sequence to keep critical equipment powered.
           </p>
         </div>
 
@@ -205,62 +219,65 @@ export const PowerStoryDiagram: React.FC = () => {
         </div>
       </div>
 
-      {/* Asymmetric Bento Grid for Steps 1, 2, 3 */}
+      {/* Balanced 4-Layer Bento Grid (Steps 1, 2, 3, 4) */}
       <div
         role="tabpanel"
         aria-label="Power protection sequence"
-        className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
       >
-        {/* Step 1: Tall Primary Bento Anchor Tile */}
-        <div className="bento-animate-tile bento-step-tile lg:col-span-5 lg:row-span-2 bg-[#151515] text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-10 border border-slate-800">
-          <div className="flex items-center justify-between gap-4">
-            <span
-              className={`w-10 h-10 rounded-xl font-bold text-base flex items-center justify-center tabular-nums shrink-0 transition-colors ${anchorBadgeColor}`}
+        {handoverSteps.map((layer, index) => {
+          const Icon = LAYER_ICONS[index];
+          const isHighlighted =
+            (activeScenario === 'grid-cut' && index === 2) ||
+            (activeScenario === 'daytime' && index === 0) ||
+            (activeScenario === 'generator-running' && index === 3);
+
+          return (
+            <div
+              key={layer.step}
+              className={`bento-animate-tile bento-step-tile rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 border transition-colors ${
+                isHighlighted
+                  ? 'bg-[#151515] text-white border-slate-800'
+                  : 'bg-white text-slate-900 border-slate-200/90'
+              }`}
             >
-              {step1.step}
-            </span>
-            <ScenarioIcon className="w-6 h-6 text-slate-400 shrink-0" aria-hidden="true" />
-          </div>
+              <div className="flex items-center justify-between gap-3">
+                <span
+                  className={`w-10 h-10 rounded-xl font-bold text-base flex items-center justify-center tabular-nums shrink-0 ${
+                    isHighlighted
+                      ? primaryBadgeColor
+                      : 'bg-slate-100 text-slate-900'
+                  }`}
+                >
+                  {layer.step}
+                </span>
+                <Icon
+                  className={`w-5 h-5 shrink-0 ${
+                    isHighlighted ? 'text-slate-300' : 'text-slate-400'
+                  }`}
+                  aria-hidden="true"
+                />
+              </div>
 
-          <div className="space-y-3">
-            <h3 className="text-xl sm:text-2xl font-bold text-white font-['Montserrat',sans-serif] leading-snug text-balance">
-              {step1.title}
-            </h3>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              {step1.detail}
-            </p>
-          </div>
-        </div>
-
-        {/* Step 2: Wide Upper-Right Bento Tile */}
-        <div className="bento-animate-tile bento-step-tile lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 flex flex-col sm:flex-row sm:items-start gap-5">
-          <span className="w-10 h-10 rounded-xl bg-slate-900 text-white font-bold text-base flex items-center justify-center tabular-nums shrink-0">
-            {step2.step}
-          </span>
-          <div className="space-y-2">
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-['Montserrat',sans-serif] leading-snug">
-              {step2.title}
-            </h3>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              {step2.detail}
-            </p>
-          </div>
-        </div>
-
-        {/* Step 3: Wide Lower-Right Bento Tile */}
-        <div className="bento-animate-tile bento-step-tile lg:col-span-7 bg-[#F8F9FA] rounded-3xl p-6 sm:p-8 border border-slate-200/90 flex flex-col sm:flex-row sm:items-start gap-5">
-          <span className="w-10 h-10 rounded-xl bg-slate-200 text-slate-900 font-bold text-base flex items-center justify-center tabular-nums shrink-0">
-            {step3.step}
-          </span>
-          <div className="space-y-2">
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-['Montserrat',sans-serif] leading-snug">
-              {step3.title}
-            </h3>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              {step3.detail}
-            </p>
-          </div>
-        </div>
+              <div className="space-y-2">
+                <h3
+                  className={`text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] leading-snug ${
+                    isHighlighted ? 'text-white' : 'text-slate-900'
+                  }`}
+                >
+                  {layer.title}
+                </h3>
+                <p
+                  className={`text-sm sm:text-base leading-relaxed ${
+                    isHighlighted ? 'text-slate-300' : 'text-slate-600'
+                  }`}
+                >
+                  {layer.detail}
+                </p>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { PageRoute } from '../utils/routes';
 import { ProofStrip } from '../components/ProofStrip';
 import { PageEndBlock } from '../components/PageEndBlock';
@@ -10,6 +10,7 @@ import {
   Calendar,
   MessageSquare,
   ExternalLink,
+  ArrowUpRight,
 } from 'lucide-react';
 
 export type BuyerCategory =
@@ -98,12 +99,12 @@ const BUYER_DATA: Record<BuyerCategory, BuyerContent> = {
       {
         question: 'Which site carries the Tier IV Constructed Facility award?',
         answer:
-          'Onix Accra #1, Phase 1 holds the Uptime Institute Tier IV Constructed Facility certification. Our Dakar site provides carrier-neutral colocation at the 2Africa cable landing station and does not carry a Tier label on this site.',
+          'Onix Accra #1, Phase 1, in Amrahia-Katamanso, Accra. Dakar is carrier-neutral colocation at the 2Africa landing station and is not covered by the award.',
       },
       {
         question: 'Where is equipment physically hosted?',
         answer:
-          'For Accra deployments, your racks reside at our Amrahia-Katamanso data centre in Greater Accra, Ghana.',
+          'At the site you choose: Onix Accra #1 in Ghana, or the 2Africa cable landing station in Dakar, Senegal. Your equipment stays physically in that facility.',
       },
     ],
   },
@@ -176,7 +177,7 @@ const BUYER_DATA: Record<BuyerCategory, BuyerContent> = {
       'Replace fragmented office server rooms with layered power protection, physical security, and on-site engineering support at our facility in Greater Accra.',
     secondaryCtaLabel: 'Talk to an engineer',
     externalVerification: {
-      label: 'Verify Uptime Institute Tier IV award for Onix Accra #1, Phase 1',
+      label: 'Verify the Tier IV Constructed Facility award for Onix Accra #1, Phase 1',
       url: UPTIME_ACCRA_URL,
     },
     worries: [
@@ -236,7 +237,7 @@ const BUYER_DATA: Record<BuyerCategory, BuyerContent> = {
       'Work through discovery, technical inspection, pre-cabling, and cutover with engineers who plan the physical handover alongside your team.',
     secondaryCtaLabel: 'Talk to an engineer',
     externalVerification: {
-      label: 'Verify Uptime Institute Tier IV award for Onix Accra #1, Phase 1',
+      label: 'Verify the Tier IV Constructed Facility award for Onix Accra #1, Phase 1',
       url: UPTIME_ACCRA_URL,
     },
     worries: [
@@ -340,6 +341,10 @@ export const BuyerPage: React.FC<BuyerPageProps> = ({
 }) => {
   const content = BUYER_DATA[category];
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  useEffect(() => {
+    setOpenFaqIndex(0);
+  }, [category]);
 
   const toggleFaq = (index: number) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
@@ -530,8 +535,33 @@ export const BuyerPage: React.FC<BuyerPageProps> = ({
         </EntranceSection>
       </section>
 
-      {/* 5. Proof Strip */}
-      <ProofStrip onNavigateToCertification={() => onNavigate('certification')} />
+      {/* 5. Proof Strip + Short Tier IV Minutes Callout for Banks */}
+      <ProofStrip
+        className={category === 'banks-fintech' ? 'pb-5 sm:pb-6' : ''}
+        onNavigateToCertification={() => onNavigate('certification')}
+      />
+      {category === 'banks-fintech' && (
+        <section aria-label="Tier IV availability summary" className="bg-white pb-12 sm:pb-14">
+          <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl px-6 py-4 sm:px-8 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-sm sm:text-base text-slate-700 font-medium">
+                Tier IV is associated with about 26 minutes of downtime a year.{' '}
+                <span className="text-slate-500 font-normal">
+                  (Applies to Onix Accra #1, Phase 1.)
+                </span>
+              </p>
+              <button
+                type="button"
+                onClick={() => onNavigate('the-facility', 'tier-iv-minutes')}
+                className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-[#B12D24] hover:text-black underline underline-offset-4 transition-colors shrink-0 self-start sm:self-auto cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] rounded"
+              >
+                <span>See what that means</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 6. FAQ Accordion */}
       <section className="py-14 sm:py-16 lg:py-20 bg-white border-b border-slate-200">

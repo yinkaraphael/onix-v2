@@ -190,7 +190,7 @@ export const CertificationPage: React.FC<CertificationPageProps> = ({
                 <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200/60 space-y-2 text-sm text-slate-700 leading-relaxed">
                   <div className="font-bold text-slate-900">Accra vs. Dakar distinction</div>
                   <p>
-                    Tier IV certification applies to Onix Accra #1, Phase 1. Onix Dakar operates as carrier-neutral colocation at the 2Africa cable landing station, with certification status pending confirmation.
+                    Onix Dakar offers carrier-neutral colocation at the 2Africa cable landing station. The Tier IV award applies to Onix Accra #1, Phase 1 only. Dakar&apos;s tier and service levels are confirmed in your service agreement.
                   </p>
                 </div>
               </div>

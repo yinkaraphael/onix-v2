@@ -18,6 +18,7 @@ import {
   Sun,
   Network,
   Briefcase,
+  User,
 } from 'lucide-react';
 
 interface AboutPageProps {
@@ -64,7 +65,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             </h1>
 
             <p className="text-base sm:text-xl lg:text-2xl text-slate-100/90 leading-relaxed max-w-3xl">
-              Onix operates critical infrastructure across two West African sites: Onix Accra #1, Phase 1 (an Uptime Institute Tier IV Constructed Facility) and carrier-neutral colocation at the 2Africa cable landing station in Dakar.
+              Ghanaian and African owned and operated. Onix builds and runs critical infrastructure across two West African sites: Onix Accra #1, Phase 1 (an Uptime Institute Tier IV Constructed Facility) and carrier-neutral colocation at the 2Africa cable landing station in Dakar.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
@@ -171,7 +172,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 </div>
 
                 <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-                  In Dakar, Senegal, Onix provides carrier-neutral colocation at the 2Africa subsea cable landing station. For deployments that specifically require Tier IV certification, our Accra facility serves that workload.
+                  In Dakar, Senegal, Onix provides carrier-neutral colocation at the 2Africa subsea cable landing station. For deployments that specifically require the Tier IV Constructed Facility award, our Accra facility serves that workload.
                 </p>
               </div>
 
@@ -277,27 +278,46 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 key={idx}
                 className="bg-slate-50 rounded-3xl p-7 flex flex-col justify-between space-y-5 border border-slate-200/80"
               >
-                <div>
-                  {item.name && (
+                <div className="space-y-4">
+                  <div className="flex items-start justify-between gap-3">
+                    {item.photo ? (
+                      <img
+                        src={item.photo}
+                        alt={item.name}
+                        referrerPolicy="no-referrer"
+                        className="w-14 h-14 rounded-2xl object-cover shrink-0 bg-white"
+                      />
+                    ) : (
+                      <div
+                        aria-label="Portrait photo placeholder"
+                        className="w-14 h-14 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center text-slate-400 shrink-0"
+                      >
+                        <User className="w-6 h-6" />
+                      </div>
+                    )}
+                    {item.isDraft && (
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                        Draft
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
                     <h3 className="font-bold text-slate-900 text-lg sm:text-xl font-['Montserrat',sans-serif]">
                       {item.name}
                     </h3>
-                  )}
-                  <p
-                    className={
-                      item.name
-                        ? 'text-sm text-[#B12D24] font-semibold mt-1'
-                        : 'font-bold text-slate-900 text-lg sm:text-xl font-["Montserrat",sans-serif]'
-                    }
-                  >
-                    {item.role}
-                  </p>
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed mt-3">
-                    {item.summary}
+                    <p className="text-sm text-[#B12D24] font-semibold mt-0.5">
+                      {item.role}
+                    </p>
+                  </div>
+
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    <span className="font-semibold text-slate-900">Ask me about: </span>
+                    {item.askMeAbout}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-200 text-xs font-semibold text-slate-500">
+                <div className="pt-4 border-t border-slate-200 text-xs font-medium text-slate-500">
                   {item.statusNote}
                 </div>
               </div>
@@ -342,7 +362,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 Clear site scope
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Accra and Dakar are presented distinctly so buyers see clearly where Tier IV certification applies and where carrier-neutral landing access applies.
+                Accra and Dakar are presented distinctly so buyers see clearly where the Tier IV Constructed Facility award applies and where carrier-neutral landing access applies.
               </p>
             </div>
 

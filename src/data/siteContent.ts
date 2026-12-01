@@ -27,9 +27,9 @@ export interface ProofItem {
 export const PROOF_ITEMS: ProofItem[] = [
   {
     id: 'tier4',
-    number: 'Tier IV',
-    label: 'Constructed Facility',
-    sourceLine: 'Onix Accra #1, Phase 1 · Uptime Institute',
+    number: '99.995%',
+    label: 'Tier IV design availability',
+    sourceLine: 'Onix Accra #1, Phase 1',
     href: UPTIME_ACCRA_URL,
   },
   {
@@ -69,7 +69,7 @@ export const CERTIFICATES: CertificateItem[] = [
     id: 'uptime-tier4',
     name: 'Uptime Institute Tier IV Constructed Facility',
     scope: 'Onix Accra #1, Phase 1 (Accra, Ghana)',
-    type: 'Tier Certification of Constructed Facility',
+    type: 'Tier IV Constructed Facility award',
     issuer: 'Uptime Institute',
     whatItMeans:
       'Every critical infrastructure path has fault-tolerant redundancy so planned maintenance or an unexpected component failure in one path is isolated from your racks. Applies specifically to Onix Accra #1, Phase 1.',
@@ -79,37 +79,46 @@ export const CERTIFICATES: CertificateItem[] = [
 ];
 
 export interface LeadershipRole {
-  name?: string;
+  name: string;
   role: string;
-  summary: string;
+  photo?: string;
+  askMeAbout: string;
   statusNote: string;
+  isDraft?: boolean;
 }
 
 export const LEADERSHIP_OVERVIEW: LeadershipRole[] = [
   {
     name: 'Razak Awudulai',
     role: 'Chief Executive Officer',
-    summary:
-      'Leads Onix Data Centres across our Accra Tier IV Constructed Facility and carrier-neutral colocation operations in Dakar.',
-    statusNote: 'Executive leadership · Accra',
+    askMeAbout:
+      'Onix governance across Accra Tier IV colocation and carrier-neutral Dakar landing operations.',
+    statusNote: 'Accra · Photo pending',
+    isDraft: false,
   },
   {
+    name: '[Name to confirm]',
     role: 'Power & Facility Operations',
-    summary:
-      'Manages utility feeder monitoring, generator readiness, static UPS bridging, cooling containment, and on-site solar integration.',
-    statusNote: 'Accra operations team',
+    askMeAbout:
+      'Solar, utility feeders, static UPS handover, cooling containment, and generator readiness.',
+    statusNote: 'Draft · awaiting details',
+    isDraft: true,
   },
   {
+    name: '[Name to confirm]',
     role: 'Interconnection & Meet-Me Room',
-    summary:
-      'Coordinates carrier-neutral cross-connects, LINX Accra interconnection, and network onboarding for telecom and enterprise buyers.',
-    statusNote: 'Meet-Me Room team',
+    askMeAbout:
+      'Carrier-neutral cross-connects, LINX Accra peering, and dual underground fiber entry.',
+    statusNote: 'Draft · awaiting details',
+    isDraft: true,
   },
   {
+    name: '[Name to confirm]',
     role: 'Compliance & Audit Support',
-    summary:
-      'Hosts bank, fintech, and public-sector risk and audit teams for physical walkthroughs and documentation reviews.',
-    statusNote: 'Audit & risk support',
+    askMeAbout:
+      'Audit walkthroughs, physical security controls, and documentation reviews.',
+    statusNote: 'Draft · awaiting details',
+    isDraft: true,
   },
 ];
 
@@ -121,12 +130,12 @@ export interface FacilitySpec {
 export const FACILITY_SPECS: FacilitySpec[] = [
   {
     item: 'Accra Certification',
-    detail: 'Uptime Institute Tier IV Constructed Facility — Onix Accra #1, Phase 1',
+    detail: 'Uptime Institute Tier IV Constructed Facility award — Onix Accra #1, Phase 1',
   },
   {
     item: 'Dakar Proposition',
     detail:
-      'Carrier-neutral colocation at the 2Africa cable landing station in Dakar, Senegal (certification status pending confirmation)',
+      "Onix Dakar offers carrier-neutral colocation at the 2Africa cable landing station. The Tier IV award applies to Onix Accra #1, Phase 1 only. Dakar's tier and service levels are confirmed in your service agreement.",
   },
   {
     item: 'Power Protection',
