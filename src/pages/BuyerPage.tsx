@@ -486,33 +486,33 @@ export const BuyerPage: React.FC<BuyerPageProps> = ({
 
       {/* 3 & 4. What we provide */}
       <section className="py-14 sm:py-16 lg:py-20 bg-white border-b border-slate-200">
-        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-7 space-y-6">
-              <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
-                What we provide
-              </h2>
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 space-y-6">
+          <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
+            What we provide
+          </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {content.whatWeProvide.map((feature, i) => (
-                  <div
-                    key={i}
-                    className="p-4 sm:p-5 bg-slate-50 rounded-2xl flex items-start gap-3 text-sm sm:text-base text-slate-800 border border-slate-200/70"
-                  >
-                    <Check className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
-                    <span className="font-medium leading-relaxed">{feature}</span>
-                  </div>
-                ))}
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 h-full">
+              {content.whatWeProvide.map((feature, i) => (
+                <div
+                  key={i}
+                  className="p-4 sm:p-5 bg-slate-50 rounded-2xl flex items-start gap-3 text-sm sm:text-base text-slate-800 border border-slate-200/70"
+                >
+                  <Check className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+                  <span className="font-medium leading-relaxed">{feature}</span>
+                </div>
+              ))}
             </div>
 
-            <div className="lg:col-span-5 bg-[#151515] text-white rounded-3xl p-7 sm:p-9 space-y-5">
-              <h3 className="text-xl sm:text-2xl font-bold text-white font-['Montserrat',sans-serif]">
-                Typical starting scope
-              </h3>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                {content.mostClientsStartWith}
-              </p>
+            <div className="lg:col-span-5 bg-[#151515] text-white rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-6 h-full">
+              <div className="space-y-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-white font-['Montserrat',sans-serif]">
+                  Typical starting scope
+                </h3>
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                  {content.mostClientsStartWith}
+                </p>
+              </div>
 
               <div className="pt-5 border-t border-slate-800 flex flex-col gap-3">
                 <button
