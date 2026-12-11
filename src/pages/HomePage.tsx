@@ -33,14 +33,10 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 1. Hero Section */}
       <section className="relative bg-white pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-14 lg:pb-18">
         <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 relative z-10 text-center">
-          {/* Large Welcome line clearly above body text and just under headline */}
-          <p className="text-2xl sm:text-3xl lg:text-[42px] font-bold text-[#B12D24] tracking-tight leading-[1.15] font-['Montserrat',sans-serif] mb-2 sm:mb-3">
-            Welcome to Onix
-          </p>
-
-          {/* Authoritative Hero Headline scaled cleanly across 320px–1440px */}
+          {/* Welcome line and primary headline at unified scale */}
           <h1 className="text-[34px] sm:text-5xl lg:text-[60px] font-extrabold text-slate-900 tracking-tight leading-[1.12] max-w-4xl lg:max-w-5xl mx-auto font-['Montserrat',sans-serif] text-balance">
-            Built for Accra&apos;s power cuts.
+            <span className="block text-[#B12D24]">Welcome to Onix</span>
+            <span>Built for Accra&apos;s power cuts.</span>
           </h1>
 
           {/* Hero supporting copy */}
@@ -76,25 +72,29 @@ export const HomePage: React.FC<HomePageProps> = ({
         </EntranceSection>
       </section>
 
-      {/* 2. Factual Proof Strip + Short Tier IV Minutes Callout */}
+      {/* 2. Factual Proof Strip + Weighted Tier IV Minutes Callout */}
       <ProofStrip
         className="pb-5 sm:pb-6"
-        onNavigateToCertification={() => onNavigate('certification')}
+        onNavigateToCertification={() =>
+          onNavigate('certification', 'accra-dakar-distinction')
+        }
       />
 
       <section aria-label="Tier IV availability summary" className="bg-white pb-12 sm:pb-16">
         <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
-          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl px-6 py-4 sm:px-8 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-sm sm:text-base text-slate-700 font-medium">
-              Tier IV is associated with about 26 minutes of downtime a year.{' '}
-              <span className="text-slate-500 font-normal">
-                (Applies to Onix Accra #1, Phase 1.)
-              </span>
-            </p>
+          <div className="bg-slate-100/90 border border-slate-200 rounded-3xl px-6 py-6 sm:px-9 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="space-y-1.5 max-w-2xl">
+              <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
+                About 26 minutes a year
+              </div>
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Tier IV is associated with about 26 minutes of downtime a year. This applies to Onix Accra #1, Phase 1 only.
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => onNavigate('the-facility', 'tier-iv-minutes')}
-              className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-[#B12D24] hover:text-black underline underline-offset-4 transition-colors shrink-0 self-start sm:self-auto cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] rounded"
+              className="min-h-[44px] px-6 py-3 bg-[#151515] hover:bg-[#B12D24] text-white font-semibold rounded-full inline-flex items-center justify-center gap-2 text-sm sm:text-base transition-colors shrink-0 self-start md:self-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] focus-visible:ring-offset-2"
             >
               <span>See what that means</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" />

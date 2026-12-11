@@ -159,12 +159,12 @@ const BUYER_DATA: Record<BuyerCategory, BuyerContent> = {
       {
         question: 'Can we interconnect at the Dakar 2Africa landing station?',
         answer:
-          'Yes. Dedicated Dakar enquiries are handled by our Senegal team in French and English; visit the Dakar (FR) page for direct contact details.',
+          'Yes. Dakar is carrier-neutral colocation at the 2Africa cable landing station, so you contract directly with the carriers available there. Tell us what you need and the Dakar team will confirm the options.',
       },
       {
         question: 'What information do we need before requesting a cross-connect tour?',
         answer:
-          'An outline of preferred carriers, fiber types, and power per rack helps our engineering team prepare relevant routing details for your walkthrough.',
+          'Your preferred carriers, how many racks and cross-connects you expect, and your preferred date. Send these with your tour request so the right engineers join the walkthrough.',
       },
     ],
   },
@@ -219,12 +219,12 @@ const BUYER_DATA: Record<BuyerCategory, BuyerContent> = {
       {
         question: 'How do our staff connect from head office to hosted racks?',
         answer:
-          'Your chosen telecom carrier establishes private fiber or encrypted VPN circuits between your offices and your racks via our Meet-Me Room.',
+          'Through your own network provider. The Meet-Me Room is carrier-neutral, so you choose the carrier or VPN that links head office to your racks, and Onix places the cross-connect.',
       },
       {
         question: 'How do we visit before making a decision?',
         answer:
-          'Use Request a tour to book an in-person walkthrough in Amrahia-Katamanso, Accra or a live video tour with an Onix engineer.',
+          'Request a tour in person at Amrahia-Katamanso or by live video. Our team replies to confirm format, timing and access details.',
       },
     ],
   },
@@ -317,12 +317,12 @@ const BUYER_DATA: Record<BuyerCategory, BuyerContent> = {
       {
         question: 'How long does onboarding take?',
         answer:
-          'Timelines depend on rack count, custom cage build-out, and carrier lead times. Your Onix engineer confirms a realistic schedule during scoping.',
+          'It depends on rack readiness and carrier lead times, and is agreed with your team before the move starts.',
       },
       {
         question: 'Can our own staff attend physical racking?',
         answer:
-          'Yes. Authorised members of your technical team can work on site alongside Onix engineers during scheduled cutover windows.',
+          'Yes. Most client IT teams visit during onboarding, and our team arranges access details in advance.',
       },
     ],
   },
@@ -535,25 +535,34 @@ export const BuyerPage: React.FC<BuyerPageProps> = ({
         </EntranceSection>
       </section>
 
-      {/* 5. Proof Strip + Short Tier IV Minutes Callout for Banks */}
+      {/* 5. Proof Strip + Weighted Tier IV Minutes Callout for Banks */}
       <ProofStrip
         className={category === 'banks-fintech' ? 'pb-5 sm:pb-6' : ''}
-        onNavigateToCertification={() => onNavigate('certification')}
+        tier4LabelOverride={
+          category === 'networks-content'
+            ? 'Tier IV design availability, Accra only'
+            : undefined
+        }
+        onNavigateToCertification={() =>
+          onNavigate('certification', 'accra-dakar-distinction')
+        }
       />
       {category === 'banks-fintech' && (
         <section aria-label="Tier IV availability summary" className="bg-white pb-12 sm:pb-14">
           <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl px-6 py-4 sm:px-8 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p className="text-sm sm:text-base text-slate-700 font-medium">
-                Tier IV is associated with about 26 minutes of downtime a year.{' '}
-                <span className="text-slate-500 font-normal">
-                  (Applies to Onix Accra #1, Phase 1.)
-                </span>
-              </p>
+            <div className="bg-slate-100/90 border border-slate-200 rounded-3xl px-6 py-6 sm:px-9 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div className="space-y-1.5 max-w-2xl">
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
+                  About 26 minutes a year
+                </div>
+                <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                  Tier IV is associated with about 26 minutes of downtime a year. This applies to Onix Accra #1, Phase 1 only.
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => onNavigate('the-facility', 'tier-iv-minutes')}
-                className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-[#B12D24] hover:text-black underline underline-offset-4 transition-colors shrink-0 self-start sm:self-auto cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] rounded"
+                className="min-h-[44px] px-6 py-3 bg-[#151515] hover:bg-[#B12D24] text-white font-semibold rounded-full inline-flex items-center justify-center gap-2 text-sm sm:text-base transition-colors shrink-0 self-start md:self-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] focus-visible:ring-offset-2"
               >
                 <span>See what that means</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" />

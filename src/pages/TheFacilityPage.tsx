@@ -375,7 +375,9 @@ export const TheFacilityPage: React.FC<TheFacilityPageProps> = ({
       {/* Proof Strip */}
       <ProofStrip
         className="pt-10 sm:pt-12"
-        onNavigateToCertification={() => onNavigate('certification')}
+        onNavigateToCertification={() =>
+          onNavigate('certification', 'accra-dakar-distinction')
+        }
       />
 
       {/* Facility Deep Dive Sections */}

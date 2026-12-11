@@ -161,6 +161,7 @@ export default function App() {
           <CertificationPage
             onNavigate={navigateTo}
             onOpenTourModal={() => setIsTourModalOpen(true)}
+            targetHash={currentRoute.hash}
           />
         );
 

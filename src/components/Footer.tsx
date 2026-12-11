@@ -288,7 +288,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <div className="text-slate-400 font-medium text-xs">Dakar, Sénégal (2Africa)</div>
                   <a
                     href={DAKAR_TEL}
-                    className="text-white hover:text-[#e4817a] text-base tabular-nums transition-colors block mt-0.5 font-semibold"
+                    className="text-slate-300 hover:text-white text-base tabular-nums transition-colors block mt-0.5 font-semibold"
                   >
                     {DAKAR_PHONE}
                   </a>
@@ -297,7 +297,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <div className="text-slate-400 font-medium text-xs">Accra, Ghana (Tier IV)</div>
                   <a
                     href={ACCRA_TEL}
-                    className="text-white hover:text-[#e4817a] text-base tabular-nums transition-colors block mt-0.5 font-semibold"
+                    className="text-slate-300 hover:text-white text-base tabular-nums transition-colors block mt-0.5 font-semibold"
                   >
                     {ACCRA_PHONE}
                   </a>
@@ -309,7 +309,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <div className="text-slate-400 font-medium text-xs">Accra, Ghana (Tier IV)</div>
                   <a
                     href={ACCRA_TEL}
-                    className="text-white hover:text-[#e4817a] text-base tabular-nums transition-colors block mt-0.5 font-semibold"
+                    className="text-slate-300 hover:text-white text-base tabular-nums transition-colors block mt-0.5 font-semibold"
                   >
                     {ACCRA_PHONE}
                   </a>
@@ -318,7 +318,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <div className="text-slate-400 font-medium text-xs">Dakar, Senegal (2Africa)</div>
                   <a
                     href={DAKAR_TEL}
-                    className="text-white hover:text-[#e4817a] text-base tabular-nums transition-colors block mt-0.5 font-semibold"
+                    className="text-slate-300 hover:text-white text-base tabular-nums transition-colors block mt-0.5 font-semibold"
                   >
                     {DAKAR_PHONE}
                   </a>
@@ -340,9 +340,9 @@ export const Footer: React.FC<FooterProps> = ({
                 href={isFrench ? DAKAR_WHATSAPP : ACCRA_WHATSAPP}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#4ade80] rounded-xl border border-[#25D366]/30 transition-colors font-medium text-xs sm:text-sm"
+                className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors font-medium text-sm"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>{isFrench ? 'WhatsApp équipe Dakar' : 'WhatsApp Accra Team'}</span>
               </a>
             </div>

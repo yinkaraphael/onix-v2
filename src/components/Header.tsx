@@ -59,7 +59,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   useEffect(() => {
-    const handleDocumentClick = (event: MouseEvent) => {
+    const handleDocumentClick = (event: Event) => {
       if (navContainerRef.current && !navContainerRef.current.contains(event.target as Node)) {
         closeImmediately();
       }
@@ -72,9 +72,11 @@ export const Header: React.FC<HeaderProps> = ({
     };
 
     document.addEventListener('mousedown', handleDocumentClick);
+    document.addEventListener('touchstart', handleDocumentClick);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('mousedown', handleDocumentClick);
+      document.removeEventListener('touchstart', handleDocumentClick);
       document.removeEventListener('keydown', handleKeyDown);
       if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     };
@@ -277,6 +279,16 @@ export const Header: React.FC<HeaderProps> = ({
                   type="button"
                   onClick={() => {
                     closeImmediately();
+                    onNavigate('solutions');
+                  }}
+                  className="w-full text-left px-3 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer border-b border-slate-100 mb-1"
+                >
+                  All Solutions
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeImmediately();
                     onNavigate('solutions', 'colocation');
                   }}
                   className="w-full text-left px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
@@ -369,9 +381,6 @@ export const Header: React.FC<HeaderProps> = ({
             Contact
           </button>
 
-          <div className="h-3.5 w-px bg-slate-200 mx-0.5 shrink-0" aria-hidden="true" />
-
-          {/* Dakar, Sénégal (FR) Link - always clearly visible */}
           <button
             type="button"
             onClick={() => {
@@ -379,14 +388,12 @@ export const Header: React.FC<HeaderProps> = ({
               onNavigate('fr-senegal');
             }}
             onMouseEnter={closeImmediately}
-            className={`py-1.5 px-2.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
-              currentPage === 'fr-senegal'
-                ? 'bg-[#243F87] text-white'
-                : 'text-[#243F87] hover:bg-blue-50'
+            className={`py-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
+              currentPage === 'fr-senegal' ? 'text-[#B12D24] font-semibold' : 'hover:text-[#B12D24]'
             }`}
             title="Dakar, Sénégal - Page en français"
           >
-            Dakar, Sénégal (FR)
+            Dakar (FR)
           </button>
         </nav>
 

@@ -23,12 +23,39 @@ interface SolutionsPageProps {
   targetHash?: string;
 }
 
+const HERO_FACILITY_SLIDES = [
+  {
+    src: '/assets/aistudio/ONIX_DATA_CENTER-_KEELSON_STUDIOS-62_4acb453c.jpg',
+    alt: 'Cold-aisle containment corridor with perforated raised-floor airflow inside Onix Accra',
+  },
+  {
+    src: '/assets/aistudio/ONIX_DATA_CENTER-_KEELSON_STUDIOS-61_2abbcde5.jpg',
+    alt: 'Data hall server rack corridor and overhead dual-path cable trays at Onix Accra',
+  },
+  {
+    src: '/assets/aistudio/ONIX_DATA_CENTER-_KEELSON_STUDIOS-50_1df3707e.jpg',
+    alt: 'Ground-mounted solar PV array beside the Onix Accra facility building',
+  },
+  {
+    src: '/assets/aistudio/ONIX_DATA_CENTER-_KEELSON_STUDIOS-80_3d08c0db.jpg',
+    alt: 'Eaton static UPS unit feeding critical IT load paths at Onix Accra',
+  },
+  {
+    src: '/assets/aistudio/ONIX_DATA_CENTER-_KEELSON_STUDIOS-88_ce9b0223.jpg',
+    alt: 'Controlled biometric access airlock portal into technical zones at Onix Accra',
+  },
+  {
+    src: '/assets/aistudio/ONIX_DATA_CENTER-_KEELSON_STUDIOS-3_a13d367f.jpg',
+    alt: 'Onix Accra campus courtyard, operations block, and perimeter gatehouse',
+  },
+];
+
 export const SolutionsPage: React.FC<SolutionsPageProps> = ({
   onNavigate,
   onOpenTourModal,
   targetHash,
 }) => {
-  const heroBgUrl = getAssetUrl('/assets/aistudio/ONIX_DATA_CENTER-_KEELSON_STUDIOS-62_4acb453c.jpg');
+  const [activeSlideIndex, setActiveSlideIndex] = React.useState(0);
 
   useEffect(() => {
     if (targetHash) {
@@ -39,6 +66,17 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
     }
   }, [targetHash]);
 
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mediaQuery.matches) return;
+
+    const interval = setInterval(() => {
+      setActiveSlideIndex((prev) => (prev + 1) % HERO_FACILITY_SLIDES.length);
+    }, 4500);
+
+    return () => clearInterval(interval);
+  }, []);
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -48,14 +86,23 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
 
   return (
     <div className="space-y-0 bg-white">
-      {/* Full-Screen Hero Header matching Facility Hero Style */}
+      {/* Full-Screen Hero Header with Facility Slideshow */}
       <section className="relative -mt-16 sm:-mt-20 min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-20 bg-[#0B1222] text-white overflow-hidden">
-        <img
-          src={heroBgUrl}
-          alt="Cold-aisle server rack corridor inside Onix Data Centres"
-          referrerPolicy="no-referrer"
-          className="hero-ken-burns absolute inset-0 w-full h-full object-cover object-center"
-        />
+        {HERO_FACILITY_SLIDES.map((slide, index) => {
+          const isActive = index === activeSlideIndex;
+          return (
+            <img
+              key={slide.src}
+              src={getAssetUrl(slide.src)}
+              alt={slide.alt}
+              referrerPolicy="no-referrer"
+              aria-hidden={!isActive}
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
+                isActive ? 'opacity-100 hero-ken-burns' : 'opacity-0 pointer-events-none'
+              }`}
+            />
+          );
+        })}
 
         {/* Measured dark scrims ensuring WCAG AA contrast for white typography */}
         <div className="absolute inset-0 bg-[#09101D]/45" aria-hidden="true" />
@@ -103,6 +150,27 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
             </div>
           </div>
         </EntranceSection>
+
+        {/* Subtle slideshow indicators */}
+        <div
+          className="absolute bottom-6 right-6 sm:bottom-8 sm:right-10 z-10 flex items-center gap-2"
+          aria-label="Facility slideshow controls"
+        >
+          {HERO_FACILITY_SLIDES.map((slide, index) => (
+            <button
+              key={slide.src}
+              type="button"
+              onClick={() => setActiveSlideIndex(index)}
+              aria-label={`Show facility photo ${index + 1} of ${HERO_FACILITY_SLIDES.length}`}
+              aria-current={index === activeSlideIndex ? 'true' : undefined}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                index === activeSlideIndex
+                  ? 'w-7 bg-white'
+                  : 'w-2.5 bg-white/40 hover:bg-white/70'
+              }`}
+            />
+          ))}
+        </div>
       </section>
 
       {/* Main Stacked Infrastructure Sections (+30% section height & padding, icons aligned directly to heading, alternating light grey / white) */}
@@ -149,7 +217,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                   Carrier-neutral colocation at the 2Africa landing station
                 </h3>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Direct colocation footprint co-located with international subsea landing infrastructure in Dakar. Tier and certification details confirmed on commercial scoping.
+                  Direct colocation footprint co-located with international subsea landing infrastructure in Dakar.
                 </p>
               </div>
             </div>

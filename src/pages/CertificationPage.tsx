@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { PageRoute } from '../utils/routes';
 import { getAssetUrl } from '../utils/assets';
 import { CERTIFICATES, UPTIME_ACCRA_URL, LINX_ACCRA_URL } from '../data/siteContent';
@@ -9,13 +9,24 @@ import { Award, ExternalLink, Calendar, MessageSquare, ShieldCheck } from 'lucid
 interface CertificationPageProps {
   onNavigate: (page: PageRoute) => void;
   onOpenTourModal: () => void;
+  targetHash?: string;
 }
 
 export const CertificationPage: React.FC<CertificationPageProps> = ({
   onNavigate,
   onOpenTourModal,
+  targetHash,
 }) => {
   const heroBgUrl = getAssetUrl('/assets/aistudio/ONIX_DATA_CENTER-_KEELSON_STUDIOS-85_f46d3fb9.jpg');
+
+  useEffect(() => {
+    if (targetHash) {
+      const el = document.getElementById(targetHash);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, [targetHash]);
 
   return (
     <div className="space-y-0 bg-white">
@@ -187,7 +198,10 @@ export const CertificationPage: React.FC<CertificationPageProps> = ({
                   Specific ISO and PCI-DSS certificate numbers, validity dates, and current PDF copies are provided directly through our compliance team during audit reviews rather than published as generic site summaries.
                 </p>
 
-                <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200/60 space-y-2 text-sm text-slate-700 leading-relaxed">
+                <div
+                  id="accra-dakar-distinction"
+                  className="scroll-mt-24 p-5 bg-slate-50 rounded-2xl border border-slate-200/60 space-y-2 text-sm text-slate-700 leading-relaxed"
+                >
                   <div className="font-bold text-slate-900">Accra vs. Dakar distinction</div>
                   <p>
                     Onix Dakar offers carrier-neutral colocation at the 2Africa cable landing station. The Tier IV award applies to Onix Accra #1, Phase 1 only. Dakar&apos;s tier and service levels are confirmed in your service agreement.

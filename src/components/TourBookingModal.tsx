@@ -29,7 +29,11 @@ export const TourBookingModal: React.FC<TourBookingModalProps> = ({
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      setSubmitted(false);
+      setErrorMsg('');
+      return;
+    }
     closeBtnRef.current?.focus();
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {

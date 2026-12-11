@@ -36,13 +36,13 @@ export const CookieConsent: React.FC<CookieConsentProps> = ({
     <aside
       role="region"
       aria-label={isFrench ? 'Préférences de cookies' : 'Cookie preferences'}
-      className="fixed bottom-0 left-0 right-0 z-50 px-3 py-2.5 sm:px-6 sm:py-4 bg-[#151515]/95 backdrop-blur-md text-white border-t border-slate-800 shadow-2xl"
+      className="fixed bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-[360px] z-50 bg-white/95 backdrop-blur-md text-slate-900 rounded-2xl border border-slate-200/90 shadow-[0_12px_32px_rgba(15,23,42,0.12)] p-3.5 sm:p-4"
     >
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+      <div className="space-y-3">
         <div className="flex items-start gap-2.5">
-          <Shield className="w-4 h-4 text-[#B12D24] shrink-0 mt-0.5 hidden sm:block" />
-          <p className="text-[11px] sm:text-xs text-slate-300 leading-snug max-w-3xl">
-            <span className="font-semibold text-white">
+          <Shield className="w-4 h-4 text-[#B12D24] shrink-0 mt-0.5" />
+          <p className="text-xs text-slate-600 leading-snug">
+            <span className="font-semibold text-slate-900">
               {isFrench ? 'Cookies : ' : 'Cookies: '}
             </span>
             {isFrench
@@ -51,19 +51,18 @@ export const CookieConsent: React.FC<CookieConsentProps> = ({
           </p>
         </div>
 
-        {/* Equal-weight buttons, 44px touch target on mobile, side-by-side */}
-        <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => handleChoice(false)}
-            className="flex-1 sm:flex-none min-h-[44px] sm:min-h-[38px] px-3.5 py-2 border border-slate-500 hover:border-slate-300 bg-white/10 hover:bg-white/15 rounded-lg text-xs font-semibold text-white transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="flex-1 min-h-[38px] px-3 py-1.5 border border-slate-300 hover:border-slate-400 bg-slate-50 hover:bg-slate-100 rounded-xl text-xs font-semibold text-slate-800 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
           >
-            {isFrench ? 'Refuser optionnels' : 'Reject optional'}
+            {isFrench ? 'Refuser' : 'Reject optional'}
           </button>
           <button
             type="button"
             onClick={() => handleChoice(true)}
-            className="flex-1 sm:flex-none min-h-[44px] sm:min-h-[38px] px-3.5 py-2 bg-[#B12D24] hover:bg-black border border-[#B12D24] text-white rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="flex-1 min-h-[38px] px-3 py-1.5 bg-[#B12D24] hover:bg-black text-white rounded-xl text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24]"
           >
             {isFrench ? 'Tout accepter' : 'Accept all'}
           </button>

@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Sun, Zap, Fuel, BatteryCharging } from 'lucide-react';
-import { animate, stagger } from 'animejs';
+import { Sun, Zap, Fuel, BatteryCharging, RotateCcw } from 'lucide-react';
 
 type SimulationState = 'grid-cut' | 'daytime' | 'generator-running';
 
@@ -40,25 +39,24 @@ const SCENARIO_STEPS: Record<SimulationState, StepItem[]> = {
       step: '1',
       title: 'Solar',
       detail:
-        'Ground-mounted panels supply clean daytime generation directly into site distribution.',
+        'Ground-mounted panels feed the site by day, reducing draw from external feeders.',
     },
     {
       step: '2',
       title: 'Utility grid',
       detail:
-        'Monitored feeders carry remaining baseload demand through automatic transfer switches.',
+        'Monitored feeders, with automatic transfer switches that keep grid instability out of the hall.',
     },
     {
       step: '3',
       title: 'Static UPS',
       detail:
-        'Conditions power continuously and stands inline to bridge any sudden grid interruption.',
+        'Conditions power inline and carries your racks with no break if the grid drops.',
     },
     {
       step: '4',
       title: 'Standby generators',
-      detail:
-        'Diesel units remain ready for automatic start and synchronisation whenever grid feeds drop.',
+      detail: 'Diesel units stay ready to start and synchronise on demand.',
     },
   ],
   'generator-running': [
@@ -66,218 +64,352 @@ const SCENARIO_STEPS: Record<SimulationState, StepItem[]> = {
       step: '1',
       title: 'Solar',
       detail:
-        'Feeds daytime generation into site power controls alongside backup generation when sunlight is available.',
+        'Ground-mounted panels feed daytime generation alongside site distribution when sunlight is present.',
     },
     {
       step: '2',
       title: 'Utility grid',
       detail:
-        'Automatic transfer switches keep the data hall isolated until utility feeders return and verify stable.',
+        'Automatic transfer switches isolate the hall until utility feeders return and verify stable.',
     },
     {
       step: '3',
       title: 'Static UPS',
       detail:
-        'Bridges every handover between diesel generation and restored utility power with no break.',
+        'Carries every transition cleanly so racks experience no break during extended outages.',
     },
     {
       step: '4',
       title: 'Standby generators',
       detail:
-        'Synchronised diesel units supply steady power for IT racks and cooling until grid power returns.',
+        'Synchronised diesel units carry steady power for racks and cooling until grid power returns.',
     },
   ],
 };
 
 const LAYER_ICONS = [Sun, Zap, BatteryCharging, Fuel];
 
+// Auto-play sequence on initial scroll into view:
+// Grid cut (index 1: Utility grid) -> Static UPS (index 2) -> Generators (index 3) -> Steady power (index 3)
+const AUTO_SEQUENCE: { cardIndex: number; label: string }[] = [
+  { cardIndex: 1, label: 'Grid cut — transfer switches isolate the hall' },
+  { cardIndex: 2, label: 'Static UPS — carries racks with no break' },
+  { cardIndex: 3, label: 'Standby generators — start and synchronise' },
+  { cardIndex: 3, label: 'Steady power — generators carrying the steady load' },
+];
+
 export const PowerStoryDiagram: React.FC = () => {
   const [activeScenario, setActiveScenario] = useState<SimulationState>('grid-cut');
-  const [hasEntered, setHasEntered] = useState(false);
+  const [sequenceStep, setSequenceStep] = useState<number | null>(null);
+  const [hasPlayedIntro, setHasPlayedIntro] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isReducedMotion, setIsReducedMotion] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || !containerRef.current) {
-      setHasEntered(true);
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mediaQuery.matches) {
+      setIsReducedMotion(true);
+      setSequenceStep(AUTO_SEQUENCE.length - 1);
+      setHasPlayedIntro(true);
       return;
     }
 
+    const node = containerRef.current;
+    if (!node) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setHasEntered(true);
-          const tiles = containerRef.current?.querySelectorAll('.bento-animate-tile');
-          if (tiles && tiles.length > 0) {
-            animate(tiles, {
-              y: [22, 0],
-              opacity: [0, 1],
-              duration: 520,
-              ease: 'outCubic',
-              delay: stagger(80),
-            });
-          }
+        if (entry.isIntersecting && !hasPlayedIntro) {
+          setSequenceStep(0);
+          setHasPlayedIntro(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.08 }
+      { threshold: 0.25 }
     );
 
-    observer.observe(containerRef.current);
+    observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [hasPlayedIntro]);
 
   useEffect(() => {
-    if (!hasEntered || !containerRef.current) return;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    if (isReducedMotion) return;
+    if (sequenceStep === null) return;
+    if (isPaused) return;
+    if (sequenceStep >= AUTO_SEQUENCE.length - 1) return;
 
-    const tiles = containerRef.current.querySelectorAll('.bento-step-tile');
-    if (tiles.length > 0) {
-      animate(tiles, {
-        y: [14, 0],
-        opacity: [0.45, 1],
-        duration: 280,
-        ease: 'outQuad',
-        delay: stagger(55),
-      });
-    }
-  }, [activeScenario, hasEntered]);
+    const timer = setTimeout(() => {
+      setSequenceStep((prev) =>
+        prev !== null && prev < AUTO_SEQUENCE.length - 1 ? prev + 1 : prev
+      );
+    }, 1800);
+
+    return () => clearTimeout(timer);
+  }, [sequenceStep, isPaused, isReducedMotion]);
+
+  const handleSelectScenario = (scenario: SimulationState) => {
+    setSequenceStep(null);
+    setHasPlayedIntro(true);
+    setIsPaused(false);
+    setActiveScenario(scenario);
+  };
+
+  const handleReplaySequence = () => {
+    setActiveScenario('grid-cut');
+    setIsPaused(false);
+    setHasPlayedIntro(true);
+    setSequenceStep(0);
+  };
 
   const handoverSteps = SCENARIO_STEPS[activeScenario];
 
-  const primaryBadgeColor =
-    activeScenario === 'grid-cut'
-      ? 'bg-[#B12D24] text-white'
+  // Determine which card is black (carrying the load)
+  const activeCardIndex =
+    sequenceStep !== null
+      ? AUTO_SEQUENCE[sequenceStep].cardIndex
+      : activeScenario === 'grid-cut'
+      ? 2
       : activeScenario === 'daytime'
-      ? 'bg-amber-500 text-slate-950'
-      : 'bg-[#243F87] text-white';
+      ? 0
+      : 3;
+
+  const statusText =
+    sequenceStep !== null
+      ? AUTO_SEQUENCE[sequenceStep].label
+      : activeScenario === 'grid-cut'
+      ? 'Static UPS carrying the load between grid failure and generator takeover'
+      : activeScenario === 'daytime'
+      ? 'Solar panels feeding site distribution during daylight hours'
+      : 'Standby generators carrying the steady load during an extended outage';
+
+  // Progress along 1 -> 2 -> 3 -> 4 track (0%, 33.3%, 66.6%, 100%)
+  const progressPercent = (activeCardIndex / 3) * 100;
 
   return (
-    <div ref={containerRef} className="space-y-6">
-      {/* Top Intro + Interactive Scenario Selector */}
-      <div className="bento-animate-tile bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10">
+    <div
+      ref={containerRef}
+      className="space-y-6"
+      onMouseEnter={() => {
+        if (sequenceStep !== null && sequenceStep < AUTO_SEQUENCE.length - 1) {
+          setIsPaused(true);
+        }
+      }}
+      onMouseLeave={() => {
+        if (sequenceStep !== null && sequenceStep < AUTO_SEQUENCE.length - 1) {
+          setIsPaused(false);
+        }
+      }}
+      onPointerDown={() => {
+        if (sequenceStep !== null && sequenceStep < AUTO_SEQUENCE.length - 1) {
+          setIsPaused(true);
+        }
+      }}
+    >
+      {/* Top Intro + Interactive Situation Selector */}
+      <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10">
         <div className="max-w-3xl space-y-2.5">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif] leading-tight text-balance">
             Four layers of power protection between a grid cut and your servers
           </h2>
           <p className="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed">
-            Ground-mounted solar, monitored utility feeders, static UPS bridging, and standby diesel generators operate in sequence to keep critical equipment powered.
+            Ground-mounted solar, monitored utility feeders, static UPS bridging, and standby diesel generators work in sequence so critical equipment stays powered.
           </p>
         </div>
 
-        {/* Scenario Tabs - Grid Cut active by default */}
-        <div
-          role="tablist"
-          aria-label="Power scenario selector"
-          className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl sm:rounded-full shrink-0 self-start lg:self-end"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeScenario === 'grid-cut'}
-            onClick={() => setActiveScenario('grid-cut')}
-            className={`min-h-[42px] px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-full transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
-              activeScenario === 'grid-cut'
-                ? 'bg-[#B12D24] text-white'
-                : 'text-slate-700 hover:text-slate-900 hover:bg-white/70'
-            }`}
-          >
-            <Zap className="w-4 h-4 shrink-0" />
-            <span>Grid Cut</span>
-          </button>
+        <div className="flex flex-col items-start lg:items-end gap-2 shrink-0">
+          <p className="text-xs sm:text-sm font-medium text-slate-600">
+            Choose a situation to see which layer is carrying the load.
+          </p>
 
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeScenario === 'daytime'}
-            onClick={() => setActiveScenario('daytime')}
-            className={`min-h-[42px] px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-full transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
-              activeScenario === 'daytime'
-                ? 'bg-slate-900 text-white'
-                : 'text-slate-700 hover:text-slate-900 hover:bg-white/70'
-            }`}
+          <div
+            role="tablist"
+            aria-label="Power situation selector"
+            className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl sm:rounded-full"
           >
-            <Sun className="w-4 h-4 shrink-0" />
-            <span>Solar Daytime</span>
-          </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={sequenceStep === null && activeScenario === 'grid-cut'}
+              onClick={() => handleSelectScenario('grid-cut')}
+              className={`min-h-[42px] px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-full transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
+                (sequenceStep !== null || activeScenario === 'grid-cut')
+                  ? 'bg-[#151515] text-white'
+                  : 'text-slate-700 hover:text-slate-900 hover:bg-white/70'
+              }`}
+            >
+              <Zap className="w-4 h-4 shrink-0" />
+              <span>The grid fails</span>
+            </button>
 
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeScenario === 'generator-running'}
-            onClick={() => setActiveScenario('generator-running')}
-            className={`min-h-[42px] px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-full transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
-              activeScenario === 'generator-running'
-                ? 'bg-[#243F87] text-white'
-                : 'text-slate-700 hover:text-slate-900 hover:bg-white/70'
-            }`}
-          >
-            <Fuel className="w-4 h-4 shrink-0" />
-            <span>Generator Backup</span>
-          </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={sequenceStep === null && activeScenario === 'daytime'}
+              onClick={() => handleSelectScenario('daytime')}
+              className={`min-h-[42px] px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-full transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
+                sequenceStep === null && activeScenario === 'daytime'
+                  ? 'bg-[#151515] text-white'
+                  : 'text-slate-700 hover:text-slate-900 hover:bg-white/70'
+              }`}
+            >
+              <Sun className="w-4 h-4 shrink-0" />
+              <span>It&apos;s daytime</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={sequenceStep === null && activeScenario === 'generator-running'}
+              onClick={() => handleSelectScenario('generator-running')}
+              className={`min-h-[42px] px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl sm:rounded-full transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
+                sequenceStep === null && activeScenario === 'generator-running'
+                  ? 'bg-[#151515] text-white'
+                  : 'text-slate-700 hover:text-slate-900 hover:bg-white/70'
+              }`}
+            >
+              <Fuel className="w-4 h-4 shrink-0" />
+              <span>The outage runs long</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Balanced 4-Layer Bento Grid (Steps 1, 2, 3, 4) */}
+      {/* Status Readout + Replay Control */}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-2">
+        <p className="text-sm sm:text-base font-medium text-slate-800 transition-opacity duration-300">
+          {statusText}
+        </p>
+
+        {!isReducedMotion && (
+          <button
+            type="button"
+            onClick={handleReplaySequence}
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#B12D24] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] rounded"
+          >
+            <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+            <span>Replay sequence</span>
+          </button>
+        )}
+      </div>
+
+      {/* Desktop Horizontal 1-to-4 Connecting Line & Dots */}
+      <div aria-hidden="true" className="hidden lg:block px-12 pt-1 pb-1">
+        <div className="relative flex items-center justify-between">
+          <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-0.5 bg-slate-200 rounded-full" />
+          <div
+            className="absolute left-0 top-1/2 -translate-y-1/2 h-0.5 bg-[#B12D24] rounded-full transition-all duration-500 ease-out"
+            style={{ width: `${progressPercent}%` }}
+          />
+          {handoverSteps.map((layer, idx) => {
+            const isReached = idx <= activeCardIndex;
+            const isCurrent = idx === activeCardIndex;
+            return (
+              <div
+                key={layer.step}
+                className={`relative z-10 w-3.5 h-3.5 rounded-full border-2 transition-all duration-500 ${
+                  isCurrent
+                    ? 'bg-[#B12D24] border-[#B12D24] scale-110'
+                    : isReached
+                    ? 'bg-[#B12D24] border-[#B12D24]'
+                    : 'bg-white border-slate-300'
+                }`}
+              />
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Mobile Vertical Stack with Connector Line & Desktop 4-Column Bento */}
       <div
         role="tabpanel"
         aria-label="Power protection sequence"
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
+        className="relative"
       >
-        {handoverSteps.map((layer, index) => {
-          const Icon = LAYER_ICONS[index];
-          const isHighlighted =
-            (activeScenario === 'grid-cut' && index === 2) ||
-            (activeScenario === 'daytime' && index === 0) ||
-            (activeScenario === 'generator-running' && index === 3);
+        {/* Mobile vertical line connecting stacked cards 1 to 4 */}
+        <div
+          aria-hidden="true"
+          className="sm:hidden absolute left-[23px] top-10 bottom-10 w-0.5 bg-slate-200 pointer-events-none"
+        >
+          <div
+            className="w-full bg-[#B12D24] transition-all duration-500 ease-out"
+            style={{ height: `${progressPercent}%` }}
+          />
+        </div>
 
-          return (
-            <div
-              key={layer.step}
-              className={`bento-animate-tile bento-step-tile rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 border transition-colors ${
-                isHighlighted
-                  ? 'bg-[#151515] text-white border-slate-800'
-                  : 'bg-white text-slate-900 border-slate-200/90'
-              }`}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <span
-                  className={`w-10 h-10 rounded-xl font-bold text-base flex items-center justify-center tabular-nums shrink-0 ${
-                    isHighlighted
-                      ? primaryBadgeColor
-                      : 'bg-slate-100 text-slate-900'
-                  }`}
-                >
-                  {layer.step}
-                </span>
-                <Icon
-                  className={`w-5 h-5 shrink-0 ${
-                    isHighlighted ? 'text-slate-300' : 'text-slate-400'
-                  }`}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {handoverSteps.map((layer, index) => {
+            const Icon = LAYER_ICONS[index];
+            const isBlackCard = index === activeCardIndex;
+            const isReached = index <= activeCardIndex;
+
+            return (
+              <div
+                key={layer.step}
+                className="relative flex items-stretch gap-3 sm:block"
+              >
+                {/* Mobile timeline node */}
+                <div
                   aria-hidden="true"
-                />
-              </div>
+                  className="sm:hidden flex flex-col items-center pt-8 z-10 shrink-0 w-12"
+                >
+                  <div
+                    className={`w-3.5 h-3.5 rounded-full border-2 transition-colors duration-500 ${
+                      isReached
+                        ? 'bg-[#B12D24] border-[#B12D24]'
+                        : 'bg-white border-slate-300'
+                    }`}
+                  />
+                </div>
 
-              <div className="space-y-2">
-                <h3
-                  className={`text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] leading-snug ${
-                    isHighlighted ? 'text-white' : 'text-slate-900'
+                <div
+                  className={`flex-1 rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 border transition-all duration-500 ease-out h-full ${
+                    isBlackCard
+                      ? 'bg-[#151515] text-white border-slate-800 sm:-translate-y-0.5'
+                      : 'bg-white text-slate-900 border-slate-200/90 translate-y-0'
                   }`}
                 >
-                  {layer.title}
-                </h3>
-                <p
-                  className={`text-sm sm:text-base leading-relaxed ${
-                    isHighlighted ? 'text-slate-300' : 'text-slate-600'
-                  }`}
-                >
-                  {layer.detail}
-                </p>
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className={`w-10 h-10 rounded-xl font-bold text-base flex items-center justify-center tabular-nums shrink-0 transition-colors duration-500 ${
+                        isBlackCard
+                          ? 'bg-[#B12D24] text-white'
+                          : 'bg-slate-100 text-slate-900'
+                      }`}
+                    >
+                      {layer.step}
+                    </span>
+                    <Icon
+                      className={`w-5 h-5 shrink-0 transition-colors duration-500 ${
+                        isBlackCard ? 'text-slate-300' : 'text-slate-400'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3
+                        className={`text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] leading-snug transition-colors duration-500 ${
+                          isBlackCard ? 'text-white' : 'text-slate-900'
+                        }`}
+                      >
+                        {layer.title}
+                      </h3>
+                    </div>
+                    <p
+                      className={`text-sm sm:text-base leading-relaxed transition-colors duration-500 ${
+                        isBlackCard ? 'text-slate-300' : 'text-slate-600'
+                      }`}
+                    >
+                      {layer.detail}
+                    </p>
+                  </div>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );
