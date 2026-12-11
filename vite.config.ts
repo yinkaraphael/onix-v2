@@ -22,10 +22,28 @@ function resolveBasePath(): string {
   return './';
 }
 
-export default defineConfig(() => {
+function socialMetaPlugin(basePath: string) {
   return {
-    base: resolveBasePath(),
-    plugins: [react(), tailwindcss()],
+    name: 'social-meta-absolute-image',
+    transformIndexHtml(html: string) {
+      const origin = (process.env.VITE_SITE_ORIGIN || process.env.APP_URL || '').trim().replace(/\/+$/, '');
+      const normalizedBase = basePath === './' ? '/' : basePath.startsWith('/') ? basePath : `/${basePath}`;
+      const imagePath = `${normalizedBase}assets/aistudio/onix-building-cover.jpg`;
+      const resolvedImageUrl = origin ? `${origin}${imagePath}` : imagePath;
+
+      return html.replace(
+        /(<meta[^>]+(?:property="og:image"|name="twitter:image")[^>]+content=")[^"]*(")/g,
+        `$1${resolvedImageUrl}$2`
+      );
+    },
+  };
+}
+
+export default defineConfig(() => {
+  const basePath = resolveBasePath();
+  return {
+    base: basePath,
+    plugins: [react(), tailwindcss(), socialMetaPlugin(basePath)],
     resolve: {
       alias: {
         '@': path.resolve(import.meta.dirname, '.'),

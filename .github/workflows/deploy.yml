@@ -41,6 +41,7 @@ jobs:
       - name: Build site with Vite
         env:
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
+          VITE_SITE_ORIGIN: ${{ steps.pages.outputs.origin || '' }}
         run: npm run build
 
       - name: Upload artifact
