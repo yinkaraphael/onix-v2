@@ -87,15 +87,19 @@ export const EntranceSection: React.FC<EntranceSectionProps> = ({
   }
 
   const durationClass = isMobile
-    ? 'duration-[500ms] ease-out'
-    : 'duration-[700ms] ease-out';
-  const visibilityClass = isVisible ? 'opacity-100' : 'opacity-0';
+    ? 'duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
+    : 'duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)]';
+  const transformClass = isVisible
+    ? 'opacity-100 translate-y-0'
+    : isMobile
+    ? 'opacity-0 translate-y-4'
+    : 'opacity-0 translate-y-6';
 
   return (
     <div
       id={id}
       ref={ref}
-      className={`transition-opacity will-change-[opacity] ${durationClass} ${visibilityClass} ${className}`}
+      className={`transition-[transform,opacity] will-change-[transform,opacity] ${durationClass} ${transformClass} ${className}`}
     >
       {children}
     </div>
