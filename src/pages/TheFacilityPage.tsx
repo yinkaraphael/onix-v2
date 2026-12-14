@@ -4,7 +4,12 @@ import { getAssetUrl } from '../utils/assets';
 import { ProofStrip } from '../components/ProofStrip';
 import { PageEndBlock } from '../components/PageEndBlock';
 import { EntranceSection } from '../components/EntranceSection';
-import { FACILITY_SPECS, UPTIME_ACCRA_URL, LINX_ACCRA_URL } from '../data/siteContent';
+import {
+  FACILITY_SPECS,
+  UPTIME_ACCRA_URL,
+  LINX_ACCRA_URL,
+  TIER_COMPARISON_ROWS,
+} from '../data/siteContent';
 import { PowerStoryDiagram } from '../components/PowerStoryDiagram';
 import {
   ShieldCheck,
@@ -491,54 +496,75 @@ export const TheFacilityPage: React.FC<TheFacilityPageProps> = ({
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    <th className="py-2.5 pr-4">Tier</th>
+                    <th className="py-2.5 pr-4">Setup</th>
                     <th className="py-2.5 pr-4">Availability</th>
                     <th className="py-2.5">Downtime per year</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-sm sm:text-base tabular-nums">
-                  <tr>
-                    <td className="py-3.5 pr-4 font-semibold text-slate-700">Tier II</td>
-                    <td className="py-3.5 pr-4 text-slate-700">99.741%</td>
-                    <td className="py-3.5 text-slate-600">
-                      <div className="flex flex-col gap-1.5">
-                        <span>about 22 hours</span>
-                        <div className="h-2 w-full max-w-[180px] rounded-full bg-slate-100 overflow-hidden">
-                          <div className="h-full w-full rounded-full bg-slate-300" />
+                  {TIER_COMPARISON_ROWS.map((row) => (
+                    <tr key={row.id} className={row.isHighlighted ? 'bg-red-50/40' : undefined}>
+                      <td
+                        className={`py-3.5 pr-4 ${
+                          row.isHighlighted
+                            ? 'pl-2 font-bold text-slate-900 rounded-l-xl'
+                            : 'font-semibold text-slate-700'
+                        }`}
+                      >
+                        <div>{row.setup}</div>
+                        {row.highlightNote && (
+                          <div className="text-xs font-semibold text-[#B12D24] mt-0.5">
+                            {row.highlightNote}
+                          </div>
+                        )}
+                      </td>
+                      <td
+                        className={`py-3.5 pr-4 ${
+                          row.isHighlighted
+                            ? 'font-bold text-[#B12D24]'
+                            : 'text-slate-700'
+                        }`}
+                      >
+                        {row.availability}
+                      </td>
+                      <td
+                        className={`py-3.5 ${
+                          row.isHighlighted
+                            ? 'pr-2 font-semibold text-slate-900 rounded-r-xl'
+                            : 'text-slate-600'
+                        }`}
+                      >
+                        <div className="flex flex-col gap-1.5">
+                          <span>{row.downtime}</span>
+                          {row.isUnrated ? (
+                            <div className="h-4 w-full max-w-[180px] rounded-l-full border border-dashed border-slate-300 border-r-0 bg-slate-50 flex items-center px-2">
+                              <span className="text-[10px] font-semibold text-slate-500">
+                                Not rated
+                              </span>
+                            </div>
+                          ) : (
+                            <div className="h-2 w-full max-w-[180px] rounded-full bg-slate-100 overflow-hidden">
+                              <div
+                                className={`h-full rounded-full ${
+                                  row.isHighlighted ? 'bg-[#B12D24]' : 'bg-slate-400'
+                                }`}
+                                style={{
+                                  width: `${row.barWidthPercent ?? 0}%`,
+                                  minWidth: row.isHighlighted ? '8px' : '4px',
+                                }}
+                              />
+                            </div>
+                          )}
                         </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="py-3.5 pr-4 font-semibold text-slate-700">Tier III</td>
-                    <td className="py-3.5 pr-4 text-slate-700">99.982%</td>
-                    <td className="py-3.5 text-slate-600">
-                      <div className="flex flex-col gap-1.5">
-                        <span>about 1.6 hours</span>
-                        <div className="h-2 w-full max-w-[180px] rounded-full bg-slate-100 overflow-hidden">
-                          <div className="h-full w-[12%] rounded-full bg-slate-400" />
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr className="bg-red-50/40">
-                    <td className="py-3.5 pr-4 pl-2 font-bold text-slate-900 rounded-l-xl">Tier IV</td>
-                    <td className="py-3.5 pr-4 font-bold text-[#B12D24]">99.995%</td>
-                    <td className="py-3.5 pr-2 font-semibold text-slate-900 rounded-r-xl">
-                      <div className="flex flex-col gap-1.5">
-                        <span>about 26 minutes</span>
-                        <div className="h-2 w-full max-w-[180px] rounded-full bg-slate-100 overflow-hidden">
-                          <div className="h-full w-[3%] rounded-full bg-[#B12D24]" />
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
 
             <p className="text-xs sm:text-sm text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
-              Availability figures are the commonly quoted design targets for each tier, not a guarantee.
+              Figures are the commonly quoted design targets for each Uptime Institute tier, not guarantees. An office server room has no tier rating, so no figure is shown.
             </p>
           </div>
 

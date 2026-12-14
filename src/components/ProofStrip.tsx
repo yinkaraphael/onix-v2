@@ -1,7 +1,7 @@
 import React from 'react';
 import { PROOF_ITEMS } from '../data/siteContent';
 import { EntranceSection } from './EntranceSection';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, ArrowUpRight } from 'lucide-react';
 
 interface ProofStripProps {
   className?: string;
@@ -47,9 +47,10 @@ export const ProofStrip: React.FC<ProofStripProps> = ({
                     <button
                       type="button"
                       onClick={onNavigateToCertification}
-                      className="text-left font-medium text-[#B12D24] hover:text-black underline underline-offset-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] rounded"
+                      className="inline-flex items-center gap-1 text-left font-medium text-[#B12D24] hover:text-black underline underline-offset-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] rounded"
                     >
-                      {item.sourceLine}
+                      <span>{item.sourceLine}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                     </button>
                   ) : (
                     <span>{item.sourceLine}</span>

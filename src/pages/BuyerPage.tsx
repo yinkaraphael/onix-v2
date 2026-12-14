@@ -549,7 +549,7 @@ export const BuyerPage: React.FC<BuyerPageProps> = ({
       />
       {category === 'banks-fintech' && (
         <section aria-label="Tier IV availability summary" className="bg-white pb-12 sm:pb-14">
-          <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+          <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
             <div className="bg-slate-100/90 border border-slate-200 rounded-3xl px-6 py-6 sm:px-9 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
               <div className="space-y-1.5 max-w-2xl">
                 <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight font-['Montserrat',sans-serif]">
@@ -568,7 +568,7 @@ export const BuyerPage: React.FC<BuyerPageProps> = ({
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
               </button>
             </div>
-          </div>
+          </EntranceSection>
         </section>
       )}
 

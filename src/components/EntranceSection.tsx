@@ -42,19 +42,27 @@ export const EntranceSection: React.FC<EntranceSectionProps> = ({
     }
 
     let timerId: ReturnType<typeof setTimeout> | undefined;
+    let rafId: number | undefined;
+    let hasTriggered = false;
+
+    const reveal = () => {
+      if (hasTriggered) return;
+      hasTriggered = true;
+      if (delayMs > 0) {
+        timerId = setTimeout(() => setIsVisible(true), delayMs);
+      } else {
+        rafId = window.requestAnimationFrame(() => setIsVisible(true));
+      }
+    };
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          if (delayMs > 0) {
-            timerId = setTimeout(() => setIsVisible(true), delayMs);
-          } else {
-            setIsVisible(true);
-          }
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight - 40) {
+          reveal();
           observer.disconnect();
         }
       },
-      { threshold: 0.01, rootMargin: '0px 0px -12px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px -56px 0px' }
     );
 
     if (ref.current) {
@@ -63,6 +71,7 @@ export const EntranceSection: React.FC<EntranceSectionProps> = ({
 
     return () => {
       if (timerId) clearTimeout(timerId);
+      if (rafId !== undefined) window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', checkMobile);
       mediaQuery.removeEventListener('change', handleMotionChange);
       observer.disconnect();
@@ -78,21 +87,18 @@ export const EntranceSection: React.FC<EntranceSectionProps> = ({
   }
 
   const durationClass = isMobile
-    ? 'duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
-    : 'duration-[620ms] ease-[cubic-bezier(0.16,1,0.3,1)]';
-  const transformClass = isVisible
-    ? 'opacity-100 translate-y-0'
-    : isMobile
-    ? 'opacity-0 translate-y-4'
-    : 'opacity-0 translate-y-6';
+    ? 'duration-[500ms] ease-out'
+    : 'duration-[700ms] ease-out';
+  const visibilityClass = isVisible ? 'opacity-100' : 'opacity-0';
 
   return (
     <div
       id={id}
       ref={ref}
-      className={`transition-[transform,opacity] will-change-[transform,opacity] ${durationClass} ${transformClass} ${className}`}
+      className={`transition-opacity will-change-[opacity] ${durationClass} ${visibilityClass} ${className}`}
     >
       {children}
     </div>
   );
 };
+

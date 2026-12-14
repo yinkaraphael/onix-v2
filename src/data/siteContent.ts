@@ -168,3 +168,56 @@ export const FACILITY_SPECS: FacilitySpec[] = [
       'On-site engineering support for reboots, patching, and hardware checks, plus business continuity workspace on site',
   },
 ];
+
+export interface TierComparisonRow {
+  id: 'office' | 'tier-1' | 'tier-2' | 'tier-3' | 'tier-4';
+  setup: string;
+  availability: string;
+  downtime: string;
+  barWidthPercent: number | null;
+  isUnrated?: boolean;
+  isHighlighted?: boolean;
+  highlightNote?: string;
+}
+
+export const TIER_COMPARISON_ROWS: TierComparisonRow[] = [
+  {
+    id: 'office',
+    setup: 'Office server room (no tier)',
+    availability: 'Not independently rated',
+    downtime: 'No standard figure',
+    barWidthPercent: null,
+    isUnrated: true,
+  },
+  {
+    id: 'tier-1',
+    setup: 'Tier I',
+    availability: '99.671%',
+    downtime: 'about 28.8 hours',
+    barWidthPercent: 100,
+  },
+  {
+    id: 'tier-2',
+    setup: 'Tier II',
+    availability: '99.741%',
+    downtime: 'about 22 hours',
+    barWidthPercent: 76.4,
+  },
+  {
+    id: 'tier-3',
+    setup: 'Tier III',
+    availability: '99.982%',
+    downtime: 'about 1.6 hours',
+    barWidthPercent: 5.6,
+  },
+  {
+    id: 'tier-4',
+    setup: 'Tier IV',
+    availability: '99.995%',
+    downtime: 'about 26 minutes',
+    barWidthPercent: 1.5,
+    isHighlighted: true,
+    highlightNote: 'Onix Accra #1, Phase 1. Applies to Accra only.',
+  },
+];
+

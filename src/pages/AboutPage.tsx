@@ -13,6 +13,7 @@ import {
   Calendar,
   MessageSquare,
   ArrowUpRight,
+  ArrowRight,
   ShieldCheck,
   Globe,
   Sun,
@@ -260,14 +261,90 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         </EntranceSection>
       </section>
 
-      {/* Leadership & Functional Teams (Clean Text Layout) */}
-      <section className="py-14 sm:py-16 lg:py-20 bg-white border-b border-slate-200">
+      {/* How We Work With Buyer Teams — Dark Blue Sequential Process (+50% section height) */}
+      <section className="py-24 sm:py-28 lg:py-36 bg-[#243F87] text-white border-b border-white/10">
         <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
-          <div className="max-w-3xl mb-10 sm:mb-12">
+          <div className="max-w-3xl mb-12 sm:mb-16 space-y-3">
+            <h2 className="text-2xl sm:text-4xl font-bold font-['Montserrat',sans-serif] text-white">
+              How we work with buyer teams
+            </h2>
+            <p className="text-base sm:text-lg text-blue-100 leading-relaxed">
+              Four direct steps from inspecting the physical plant to a clearly scoped service agreement.
+            </p>
+          </div>
+
+          <div className="relative">
+            {/* Desktop continuous process rail behind step nodes */}
+            <div
+              className="hidden lg:block absolute top-6 left-12 right-12 h-0.5 bg-white/25"
+              aria-hidden="true"
+            />
+
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-6">
+              {[
+                {
+                  step: '01',
+                  title: 'Show the plant in person',
+                  body: 'We encourage procurement, IT, and risk teams to inspect our power rooms, data halls, and Meet-Me Room directly or via live video.',
+                },
+                {
+                  step: '02',
+                  title: 'Direct engineering conversations',
+                  body: 'Speak directly with technical staff about rack densities, fiber entry, and facility operations via phone, email, or WhatsApp.',
+                },
+                {
+                  step: '03',
+                  title: 'Clear site scope',
+                  body: 'Accra and Dakar are presented distinctly so buyers see clearly where the Tier IV Constructed Facility award applies and where carrier-neutral landing access applies.',
+                },
+                {
+                  step: '04',
+                  title: 'Scoped commercial quotes',
+                  body: 'Contract terms, service-level agreements, and recurring charges are scoped against your exact rack and connectivity requirements.',
+                },
+              ].map((item, idx, list) => (
+                <div key={item.step} className="relative flex flex-col">
+                  {/* Process Step Marker + Connector Arrow */}
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="relative z-10 w-12 h-12 rounded-full bg-white text-[#243F87] font-extrabold text-base font-['Montserrat',sans-serif] tabular-nums flex items-center justify-center shrink-0 shadow-sm">
+                      {item.step}
+                    </div>
+                    {idx < list.length - 1 && (
+                      <div className="hidden lg:flex flex-1 items-center justify-end pr-2 text-blue-200/90" aria-hidden="true">
+                        <ArrowRight className="w-5 h-5" />
+                      </div>
+                    )}
+                    {idx < list.length - 1 && (
+                      <div className="lg:hidden h-0.5 flex-1 bg-white/20" aria-hidden="true" />
+                    )}
+                  </div>
+
+                  {/* Step Content Card */}
+                  <div className="flex-1 bg-white/10 border border-white/15 rounded-3xl p-7 sm:p-8 flex flex-col justify-start lg:min-h-[290px]">
+                    <div className="space-y-3">
+                      <h3 className="text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] text-white leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm sm:text-base text-blue-100 leading-relaxed">
+                        {item.body}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </EntranceSection>
+      </section>
+
+      {/* Leadership & Functional Teams (+20% section height) */}
+      <section className="py-20 sm:py-24 lg:py-28 bg-white border-b border-slate-200">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
+          <div className="max-w-3xl mb-12 sm:mb-14">
             <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 font-['Montserrat',sans-serif]">
               Leadership &amp; operations teams
             </h2>
-            <p className="text-base sm:text-lg text-slate-600 mt-2.5 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-600 mt-3 leading-relaxed">
               Verified leadership and operational teams you will meet when requesting a facility walkthrough or engineering review.
             </p>
           </div>
@@ -276,7 +353,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             {LEADERSHIP_OVERVIEW.map((item, idx) => (
               <div
                 key={idx}
-                className="bg-slate-50 rounded-3xl p-7 flex flex-col justify-between space-y-5 border border-slate-200/80"
+                className="bg-slate-50 rounded-3xl p-7 sm:p-8 lg:min-h-[375px] flex flex-col justify-between space-y-6 border border-slate-200/80"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">
@@ -322,59 +399,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 </div>
               </div>
             ))}
-          </div>
-        </EntranceSection>
-      </section>
-
-      {/* Operating Commitments — White Background */}
-      <section className="py-14 sm:py-16 lg:py-20 bg-white text-slate-900 border-b border-slate-200">
-        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12">
-          <div className="max-w-3xl mb-10 sm:mb-12">
-            <h2 className="text-2xl sm:text-4xl font-bold font-['Montserrat',sans-serif] text-slate-900">
-              How we work with buyer teams
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-7 space-y-3">
-              <div className="text-[#B12D24] font-bold text-lg tabular-nums">01</div>
-              <h3 className="text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] text-slate-900">
-                Show the plant in person
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                We encourage procurement, IT, and risk teams to inspect our power rooms, data halls, and Meet-Me Room directly or via live video.
-              </p>
-            </div>
-
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-7 space-y-3">
-              <div className="text-[#B12D24] font-bold text-lg tabular-nums">02</div>
-              <h3 className="text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] text-slate-900">
-                Direct engineering conversations
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Speak directly with technical staff about rack densities, fiber entry, and facility operations via phone, email, or WhatsApp.
-              </p>
-            </div>
-
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-7 space-y-3">
-              <div className="text-[#B12D24] font-bold text-lg tabular-nums">03</div>
-              <h3 className="text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] text-slate-900">
-                Clear site scope
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Accra and Dakar are presented distinctly so buyers see clearly where the Tier IV Constructed Facility award applies and where carrier-neutral landing access applies.
-              </p>
-            </div>
-
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-7 space-y-3">
-              <div className="text-[#B12D24] font-bold text-lg tabular-nums">04</div>
-              <h3 className="text-lg sm:text-xl font-bold font-['Montserrat',sans-serif] text-slate-900">
-                Scoped commercial quotes
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Contract terms, service-level agreements, and recurring charges are scoped against your exact rack and connectivity requirements.
-              </p>
-            </div>
           </div>
         </EntranceSection>
       </section>

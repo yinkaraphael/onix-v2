@@ -48,26 +48,34 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
       };
     }
 
-    const totalDelay = delayMs + staggerIndex * (window.innerWidth < 768 ? 60 : 100);
+    const totalDelay = delayMs + staggerIndex * (window.innerWidth < 768 ? 60 : 90);
 
     let timerId: ReturnType<typeof setTimeout> | undefined;
+    let rafId: number | undefined;
+    let hasTriggered = false;
+
+    const reveal = () => {
+      if (hasTriggered) return;
+      hasTriggered = true;
+      if (totalDelay > 0) {
+        timerId = setTimeout(() => {
+          setIsVisible(true);
+        }, totalDelay);
+      } else {
+        rafId = window.requestAnimationFrame(() => setIsVisible(true));
+      }
+    };
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          if (totalDelay > 0) {
-            timerId = setTimeout(() => {
-              setIsVisible(true);
-            }, totalDelay);
-          } else {
-            setIsVisible(true);
-          }
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight - 40) {
+          reveal();
           observer.disconnect();
         }
       },
       {
-        threshold: 0.01,
-        rootMargin: '0px 0px -12px 0px',
+        threshold: 0.02,
+        rootMargin: '0px 0px -48px 0px',
       }
     );
 
@@ -77,13 +85,14 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
 
     return () => {
       if (timerId) clearTimeout(timerId);
+      if (rafId !== undefined) window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', checkMobile);
       mediaQuery.removeEventListener('change', handleMotionChange);
       observer.disconnect();
     };
   }, [delayMs, staggerIndex]);
 
-  // If reduced motion is requested, render without transforms
+  // If reduced motion is requested, render without transitions
   if (reducedMotion) {
     return React.createElement(
       Component,
@@ -93,35 +102,19 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   }
 
   const durationClass = isMobile
-    ? 'duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
-    : 'duration-[620ms] ease-[cubic-bezier(0.16,1,0.3,1)]';
+    ? 'duration-[500ms] ease-out'
+    : 'duration-[700ms] ease-out';
 
-  const getTransformClasses = () => {
-    if (isVisible) {
-      return 'opacity-100 translate-y-0 translate-x-0 scale-100';
-    }
-    switch (direction) {
-      case 'up':
-        return isMobile ? 'opacity-0 translate-y-4' : 'opacity-0 translate-y-6';
-      case 'down':
-        return isMobile ? 'opacity-0 -translate-y-4' : 'opacity-0 -translate-y-6';
-      case 'left':
-        return isMobile ? 'opacity-0 translate-x-4' : 'opacity-0 translate-x-6';
-      case 'right':
-        return isMobile ? 'opacity-0 -translate-x-4' : 'opacity-0 -translate-x-6';
-      case 'none':
-      default:
-        return 'opacity-0 scale-95';
-    }
-  };
+  const visibilityClass = isVisible ? 'opacity-100' : 'opacity-0';
 
   return React.createElement(
     Component,
     {
       id,
       ref,
-      className: `transition-[transform,opacity] will-change-[transform,opacity] ${durationClass} ${getTransformClasses()} ${className}`,
+      className: `transition-opacity will-change-[opacity] ${durationClass} ${visibilityClass} ${className}`,
     },
     children
   );
 };
+

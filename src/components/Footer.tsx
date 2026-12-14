@@ -12,6 +12,7 @@ import {
   LINX_ACCRA_URL,
 } from '../data/siteContent';
 import { MessageCircle, ExternalLink, Award } from 'lucide-react';
+import { EntranceSection } from './EntranceSection';
 
 interface FooterProps {
   currentPage?: PageRoute;
@@ -30,7 +31,7 @@ export const Footer: React.FC<FooterProps> = ({
     <footer className="bg-[#151515] text-slate-300 border-t border-slate-800">
       {/* Location-Specific Proof & Standards Row */}
       <div className="border-b border-slate-800 bg-[#1A1A1A]">
-        <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 py-6">
+        <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 py-6">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="text-xs sm:text-sm font-semibold text-slate-300">
               {isFrench
@@ -76,10 +77,10 @@ export const Footer: React.FC<FooterProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </EntranceSection>
       </div>
 
-      <div className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 pt-14 pb-12">
+      <EntranceSection className="max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-12 pt-14 pb-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Col 1: Brand & Site Distinction */}
           <div className="sm:col-span-2 lg:col-span-1 space-y-4">
@@ -379,7 +380,7 @@ export const Footer: React.FC<FooterProps> = ({
             </button>
           </div>
         </div>
-      </div>
+      </EntranceSection>
     </footer>
   );
 };

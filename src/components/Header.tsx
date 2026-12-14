@@ -242,7 +242,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Solutions dropdown */}
           <div
-            className="relative"
+            className="relative flex items-center"
             onMouseEnter={() => openDropdown('solutions')}
             onMouseLeave={scheduleClose}
           >
@@ -252,16 +252,34 @@ export const Header: React.FC<HeaderProps> = ({
                 closeImmediately();
                 onNavigate('solutions');
               }}
-              className={`flex items-center gap-1 py-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
+              className={`py-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
                 currentPage === 'solutions'
                   ? 'text-[#B12D24] font-semibold'
                   : isSolutionsOpen
                   ? 'text-[#B12D24]'
                   : 'hover:text-[#B12D24]'
               }`}
-              aria-expanded={isSolutionsOpen}
             >
               <span>Solutions</span>
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                if (isSolutionsOpen) {
+                  closeImmediately();
+                } else {
+                  openDropdown('solutions');
+                }
+              }}
+              aria-label="Toggle Solutions menu"
+              aria-expanded={isSolutionsOpen}
+              className={`p-1 ml-0.5 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
+                isSolutionsOpen || currentPage === 'solutions'
+                  ? 'text-[#B12D24]'
+                  : 'text-slate-600 hover:text-[#B12D24]'
+              }`}
+            >
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-150 ${
                   isSolutionsOpen ? 'rotate-180 text-[#B12D24]' : ''
