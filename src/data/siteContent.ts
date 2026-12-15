@@ -174,7 +174,9 @@ export interface TierComparisonRow {
   setup: string;
   availability: string;
   downtime: string;
+  comparisonNote: string;
   barWidthPercent: number | null;
+  predictabilityBarPercent: number | null;
   isUnrated?: boolean;
   isHighlighted?: boolean;
   highlightNote?: string;
@@ -186,7 +188,9 @@ export const TIER_COMPARISON_ROWS: TierComparisonRow[] = [
     setup: 'Office server room (no tier)',
     availability: 'Not independently rated',
     downtime: 'No standard figure',
+    comparisonNote: 'Unpredictable · no design target',
     barWidthPercent: null,
+    predictabilityBarPercent: null,
     isUnrated: true,
   },
   {
@@ -194,30 +198,38 @@ export const TIER_COMPARISON_ROWS: TierComparisonRow[] = [
     setup: 'Tier I',
     availability: '99.671%',
     downtime: 'about 28.8 hours',
+    comparisonNote: 'More than a full day · the baseline',
     barWidthPercent: 100,
+    predictabilityBarPercent: 2,
   },
   {
     id: 'tier-2',
     setup: 'Tier II',
     availability: '99.741%',
     downtime: 'about 22 hours',
+    comparisonNote: 'Almost a full day · 1.3× less than Tier I',
     barWidthPercent: 76.4,
+    predictabilityBarPercent: 3,
   },
   {
     id: 'tier-3',
     setup: 'Tier III',
     availability: '99.982%',
     downtime: 'about 1.6 hours',
+    comparisonNote: 'One football match · 18× less than Tier I',
     barWidthPercent: 5.6,
+    predictabilityBarPercent: 27,
   },
   {
     id: 'tier-4',
     setup: 'Tier IV',
     availability: '99.995%',
     downtime: 'about 26 minutes',
+    comparisonNote: 'A lunch break · 66× less than Tier I',
     barWidthPercent: 1.5,
+    predictabilityBarPercent: 100,
     isHighlighted: true,
-    highlightNote: 'Onix Accra #1, Phase 1. Applies to Accra only.',
+    highlightNote: 'Onix Accra #1, Phase 1 · Accra only',
   },
 ];
 

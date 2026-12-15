@@ -66,7 +66,11 @@ export default function App() {
     }
 
     setCurrentRoute({ page, hash });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     const titleMap: Record<PageRoute, string> = {
       home: 'Onix | Tier IV in Accra and Colocation in Dakar',

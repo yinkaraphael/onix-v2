@@ -346,17 +346,20 @@ export const PowerStoryDiagram: React.FC = () => {
     <div
       ref={containerRef}
       className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 space-y-6 sm:space-y-8"
-      onMouseEnter={() => {
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'touch') return;
         if (hasStarted && beat < 2 && !isReducedMotion) {
           setIsPaused(true);
         }
       }}
-      onMouseLeave={() => {
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'touch') return;
         if (hasStarted && beat < 2 && !isReducedMotion) {
           setIsPaused(false);
         }
       }}
       onPointerDown={(e) => {
+        if (e.pointerType === 'mouse') return;
         if ((e.target as HTMLElement).closest('button')) return;
         if (hasStarted && beat < 2 && !isReducedMotion) {
           setIsPaused((prev) => !prev);

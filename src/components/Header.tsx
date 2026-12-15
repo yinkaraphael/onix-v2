@@ -90,7 +90,9 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Main single-row bar */}
       <div
         ref={navContainerRef}
-        onMouseLeave={scheduleClose}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== 'touch') scheduleClose();
+        }}
         className="w-full max-w-[1200px] 2xl:max-w-[1464px] bg-white/95 backdrop-blur-md rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.07)] px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 xl:gap-6 pointer-events-auto border border-black/[0.06]"
       >
         {/* Brand Logo */}
@@ -101,7 +103,9 @@ export const Header: React.FC<HeaderProps> = ({
               closeImmediately();
               onNavigate('home');
             }}
-            onMouseEnter={closeImmediately}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') closeImmediately();
+            }}
             className="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] rounded-lg p-1 cursor-pointer"
             aria-label={isFrench ? 'Onix Data Centres - Accueil' : 'Onix Data Centres Home'}
           >
@@ -120,7 +124,9 @@ export const Header: React.FC<HeaderProps> = ({
               closeImmediately();
               onNavigate('about');
             }}
-            onMouseEnter={closeImmediately}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') closeImmediately();
+            }}
             className={`py-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
               currentPage === 'about' ? 'text-[#B12D24] font-semibold' : 'hover:text-[#B12D24]'
             }`}
@@ -131,8 +137,12 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Who we serve dropdown */}
           <div
             className="relative"
-            onMouseEnter={() => openDropdown('who-we-serve')}
-            onMouseLeave={scheduleClose}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') openDropdown('who-we-serve');
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType !== 'touch') scheduleClose();
+            }}
           >
             <button
               type="button"
@@ -162,8 +172,12 @@ export const Header: React.FC<HeaderProps> = ({
 
             {isWhoWeServeOpen && (
               <div
-                onMouseEnter={() => openDropdown('who-we-serve')}
-                onMouseLeave={scheduleClose}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== 'touch') openDropdown('who-we-serve');
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType !== 'touch') scheduleClose();
+                }}
                 className="absolute top-full left-0 mt-2 w-80 bg-white rounded-2xl shadow-xl p-2.5 z-50 border border-slate-200/80"
               >
                 <button
@@ -243,8 +257,12 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Solutions dropdown */}
           <div
             className="relative flex items-center"
-            onMouseEnter={() => openDropdown('solutions')}
-            onMouseLeave={scheduleClose}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') openDropdown('solutions');
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType !== 'touch') scheduleClose();
+            }}
           >
             <button
               type="button"
@@ -289,8 +307,12 @@ export const Header: React.FC<HeaderProps> = ({
 
             {isSolutionsOpen && (
               <div
-                onMouseEnter={() => openDropdown('solutions')}
-                onMouseLeave={scheduleClose}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== 'touch') openDropdown('solutions');
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType !== 'touch') scheduleClose();
+                }}
                 className="absolute top-full left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl p-2.5 z-50 border border-slate-200/80"
               >
                 <button
@@ -363,7 +385,9 @@ export const Header: React.FC<HeaderProps> = ({
               closeImmediately();
               onNavigate('the-facility');
             }}
-            onMouseEnter={closeImmediately}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') closeImmediately();
+            }}
             className={`py-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
               currentPage === 'the-facility' ? 'text-[#B12D24] font-semibold' : 'hover:text-[#B12D24]'
             }`}
@@ -377,7 +401,9 @@ export const Header: React.FC<HeaderProps> = ({
               closeImmediately();
               onNavigate('certification');
             }}
-            onMouseEnter={closeImmediately}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') closeImmediately();
+            }}
             className={`py-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
               currentPage === 'certification' ? 'text-[#B12D24] font-semibold' : 'hover:text-[#B12D24]'
             }`}
@@ -391,7 +417,9 @@ export const Header: React.FC<HeaderProps> = ({
               closeImmediately();
               onNavigate('contact');
             }}
-            onMouseEnter={closeImmediately}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') closeImmediately();
+            }}
             className={`py-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
               currentPage === 'contact' ? 'text-[#B12D24] font-semibold' : 'hover:text-[#B12D24]'
             }`}
@@ -405,7 +433,9 @@ export const Header: React.FC<HeaderProps> = ({
               closeImmediately();
               onNavigate('fr-senegal');
             }}
-            onMouseEnter={closeImmediately}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') closeImmediately();
+            }}
             className={`py-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B12D24] ${
               currentPage === 'fr-senegal' ? 'text-[#B12D24] font-semibold' : 'hover:text-[#B12D24]'
             }`}

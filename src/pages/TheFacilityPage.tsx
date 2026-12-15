@@ -503,17 +503,20 @@ export const TheFacilityPage: React.FC<TheFacilityPageProps> = ({
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-sm sm:text-base tabular-nums">
                   {TIER_COMPARISON_ROWS.map((row) => (
-                    <tr key={row.id} className={row.isHighlighted ? 'bg-red-50/40' : undefined}>
+                    <tr
+                      key={row.id}
+                      className={row.isHighlighted ? 'bg-[#ECF7F0]' : undefined}
+                    >
                       <td
                         className={`py-3.5 pr-4 ${
                           row.isHighlighted
-                            ? 'pl-2 font-bold text-slate-900 rounded-l-xl'
-                            : 'font-semibold text-slate-700'
+                            ? 'pl-3 font-bold text-[#166534] rounded-l-xl'
+                            : 'font-semibold text-slate-800'
                         }`}
                       >
                         <div>{row.setup}</div>
                         {row.highlightNote && (
-                          <div className="text-xs font-semibold text-[#B12D24] mt-0.5">
+                          <div className="text-xs font-medium text-[#166534] mt-0.5">
                             {row.highlightNote}
                           </div>
                         )}
@@ -521,7 +524,9 @@ export const TheFacilityPage: React.FC<TheFacilityPageProps> = ({
                       <td
                         className={`py-3.5 pr-4 ${
                           row.isHighlighted
-                            ? 'font-bold text-[#B12D24]'
+                            ? 'font-bold text-[#166534]'
+                            : row.isUnrated
+                            ? 'font-medium text-[#B45309]'
                             : 'text-slate-700'
                         }`}
                       >
@@ -530,27 +535,51 @@ export const TheFacilityPage: React.FC<TheFacilityPageProps> = ({
                       <td
                         className={`py-3.5 ${
                           row.isHighlighted
-                            ? 'pr-2 font-semibold text-slate-900 rounded-r-xl'
-                            : 'text-slate-600'
+                            ? 'pr-3 font-semibold text-[#166534] rounded-r-xl'
+                            : 'text-slate-700'
                         }`}
                       >
                         <div className="flex flex-col gap-1.5">
-                          <span>{row.downtime}</span>
+                          <span className={row.isUnrated ? 'font-semibold text-[#B45309]' : undefined}>
+                            {row.downtime}
+                          </span>
+                          <span
+                            className={`text-xs ${
+                              row.isHighlighted ? 'text-[#166534]' : 'text-[#64748B]'
+                            }`}
+                          >
+                            {row.comparisonNote}
+                          </span>
                           {row.isUnrated ? (
-                            <div className="h-4 w-full max-w-[180px] rounded-l-full border border-dashed border-slate-300 border-r-0 bg-slate-50 flex items-center px-2">
-                              <span className="text-[10px] font-semibold text-slate-500">
-                                Not rated
+                            <div
+                              className="h-3.5 w-full max-w-[180px] rounded-full overflow-hidden flex items-center bg-gradient-to-r from-[#E2E8F0] via-[#E8EDF3]/65 to-transparent"
+                              aria-label="No standard downtime figure"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="ml-[36%] text-[10px] font-bold text-[#B45309] leading-none"
+                              >
+                                ?
                               </span>
                             </div>
                           ) : (
-                            <div className="h-2 w-full max-w-[180px] rounded-full bg-slate-100 overflow-hidden">
+                            <div
+                              className={`h-2.5 w-full max-w-[180px] rounded-full overflow-hidden ${
+                                row.isHighlighted ? 'bg-[#D7EFE1]' : 'bg-[#E8EDF3]'
+                              }`}
+                            >
                               <div
                                 className={`h-full rounded-full ${
-                                  row.isHighlighted ? 'bg-[#B12D24]' : 'bg-slate-400'
+                                  row.isHighlighted ? 'bg-[#1F7A4D]' : 'bg-[#94A3B8]'
                                 }`}
                                 style={{
-                                  width: `${row.barWidthPercent ?? 0}%`,
-                                  minWidth: row.isHighlighted ? '8px' : '4px',
+                                  width: `${row.predictabilityBarPercent ?? 0}%`,
+                                  minWidth:
+                                    row.id === 'tier-1'
+                                      ? '10px'
+                                      : row.id === 'tier-2'
+                                      ? '14px'
+                                      : undefined,
                                 }}
                               />
                             </div>
@@ -563,8 +592,8 @@ export const TheFacilityPage: React.FC<TheFacilityPageProps> = ({
               </table>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
-              Figures are the commonly quoted design targets for each Uptime Institute tier, not guarantees. An office server room has no tier rating, so no figure is shown.
+            <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed pt-2 border-t border-slate-100">
+              Commonly quoted design targets for each Uptime Institute tier (99.671%, 99.741%, 99.982%, 99.995%), not guarantees. &quot;Times less&quot; is calculated against Tier I&apos;s 28.8 hours. An office server room has no tier rating, so no figure is shown.
             </p>
           </div>
 
